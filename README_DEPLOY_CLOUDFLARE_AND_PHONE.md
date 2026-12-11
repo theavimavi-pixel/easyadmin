@@ -34,4 +34,4 @@ Yeh set hote hi inbuilt Cloudflare Function (`/api/founder/whatsapp`) har critic
 
 ## App Page Flow (2 Separate Pages)
 - **`index.html` (Dedicated Login Page):** App open hote hi sirf clean Login Page aata hai (dashboard code is page mein bilkul nahi hai). 8-Digit Passcode ya enrolled Fingerprint verify hote hi yeh automatically `dashboard.html` par redirect karta hai.
-- **`dashboard.html` (Actual Founder Command Center):** Bina login kiye agar koi direct `/dashboard.html` open karega, toh route guard usay turant wapas `/index.html` (Login Page) par bhej dega. Andar **Lock & Logout** dabane par session clear hokar wapas Login Page khulta hai.
+- **`dashboard.html` (Actual Founder Command Center):** Bina login kiye agar koi direct `/dashboard.html` open karega, toh route guard usay turant wapas `/index.html` (Login Page) par bhej dega. Andar **Lock & Logout** dabane par session clear hokar wapas Login Page khulta hai..
