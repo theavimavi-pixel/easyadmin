@@ -15,7 +15,7 @@ Is ZIP mein aapka complete **Founder Command Center v4** (14 CEO Modules + 8-Dig
 ## Step 2: Apna 8-Digit Passcode & Real WhatsApp Alerts Enable Karein
 Cloudflare Pages -> **Settings** -> **Environment Variables** mein yeh 4 variables add karke redeploy karein:
 
-- `FOUNDER_PASSCODE` = Apna koi bhi unique 8-digit code (e.g. `84920173`) — default preview code `20268899` hai.
+- `FOUNDER_PASSCODE` = Apna koi bhi unique 8-digit code (e.g. `84920173`) — default preview code `20268899` hai..
 - `WHATSAPP_PHONE_NUMBER_ID` = Meta Developers (developers.facebook.com -> WhatsApp -> API Setup) se Phone Number ID.
 - `WHATSAPP_ACCESS_TOKEN` = Meta Permanent System User Access Token.
 - `FOUNDER_WHATSAPP_TO` = Aapka WhatsApp number country code ke saath bina `+` ke (e.g. `9198XXXXXXXX`).
