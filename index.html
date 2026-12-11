@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyTrackNow Founder Login — Restricted Vault</title>
+  <meta name="theme-color" content="#1B3B36">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ETN Founder">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg-canvas: #FAF6EE;
+      --bg-card: #FFFDF8;
+      --bg-soft: #F2ECE1;
+      --ink-main: #1F2933;
+      --ink-muted: #52606D;
+      --brand-primary: #1B3B36;
+      --brand-ink: #1B3B36;
+      --brand-accent: #2A6F62;
+      --border-soft: #DED5C5;
+    }
+    body.dark-mode {
+      --bg-canvas: #070B14;
+      --bg-card: #0F172A;
+      --bg-soft: #162033;
+      --ink-main: #F8FAFC;
+      --ink-muted: #B4C4D8;
+      --brand-primary: #0D9488;
+      --brand-ink: #34D399;
+      --brand-accent: #34D399;
+      --border-soft: #2A3A54;
+    }
+    body {
+      background: var(--bg-canvas);
+      color: var(--ink-main);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      letter-spacing: -0.011em;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    h1, h2, h3 { letter-spacing: -0.025em; }
+    body.dark-mode {
+      background: radial-gradient(circle at top, #101D33 0%, #070B14 65%);
+    }
+    .surface-card { background: var(--bg-card); border: 1px solid var(--border-soft); }
+    body.dark-mode .surface-card {
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .soft-panel { background: var(--bg-soft); border: 1px solid var(--border-soft); color: var(--ink-main); }
+    body.dark-mode input {
+      background: #0B1220 !important;
+      color: #F8FAFC !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode input:focus {
+      border-color: #34D399 !important;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.25);
+    }
+    body.dark-mode code {
+      background: rgba(52, 211, 153, 0.14);
+      color: #6EE7B7;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+    body.dark-mode .text-red-600 { color: #FB7185 !important; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 antialiased">
+  <div class="surface-card rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-5">
+    <div class="flex items-center justify-between">
+      <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full soft-panel" style="color: var(--brand-accent);">Owner Vault</span>
+      <div class="flex items-center gap-2">
+        <button id="loginThemeBtn" type="button" aria-label="Toggle Dark/Light Theme" title="Toggle Dark/Light Theme" class="p-2 rounded-lg soft-panel flex items-center justify-center"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      </div>
+    </div>
+
+    <div class="text-center space-y-2 pt-1">
+      <div class="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center font-bold text-white text-xl shadow-md" style="background: var(--brand-primary);">ET</div>
+      <h1 class="text-xl font-semibold tracking-tight">EasyTrackNow Founder Login</h1>
+      <p class="text-[13px] font-medium" style="color: var(--ink-muted);">
+        Enter your 8-digit passcode
+      </p>
+    </div>
+
+    <div id="autoLockNotice" class="hidden p-2.5 rounded-xl soft-panel text-center text-xs font-semibold" style="color: var(--brand-accent);">
+      App Auto-Locked — Tap Fingerprint to Unlock
+    </div>
+
+    <div id="fingerprintUnlockWrap" class="hidden pb-3 border-b space-y-2.5" style="border-color: var(--border-soft);">
+      <button id="unlockFingerprintBtn" type="button" class="w-full py-3.5 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-2 shadow-md" style="background: var(--brand-primary);">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+        </svg>
+        <span id="fingerprintBtnText">Unlock with Fingerprint Sensor</span>
+      </button>
+      <div class="text-center text-[11px] font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">Or Enter 8-Digit Passcode</div>
+    </div>
+
+    <form id="founderLoginForm" class="space-y-3.5">
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <label for="founderPassInput" class="text-xs font-bold">8-Digit Founder Passcode</label>
+          <button id="togglePassVisBtn" type="button" class="text-[11px] font-semibold underline" style="color: var(--brand-accent);">Show</button>
+        </div>
+        <input id="founderPassInput" type="password" inputmode="numeric" maxlength="8" autocomplete="off"
+          placeholder="••••••••"
+          class="w-full px-4 py-3 rounded-xl text-center text-lg font-mono tracking-[0.35em] soft-panel focus:outline-none">
+        <div id="loginErrorMsg" class="hidden text-xs text-red-600 font-semibold mt-1.5 text-center"></div>
+      </div>
+
+      <button id="unlockPassBtn" type="submit" class="w-full py-3 rounded-xl text-sm font-bold text-white shadow-sm" style="background: var(--brand-primary);">
+        Verify &amp; Open Founder App
+      </button>
+    </form>
+
+    <div class="pt-1 text-center text-[11px] font-medium tracking-wide" style="color: var(--ink-muted); opacity: 0.72;">
+      &copy; EasyTrackNow
+    </div>
+  </div>
+
+<script>
+(() => {
+  const FOUNDER_PASSCODE_LENGTH = 8;
+  const DEFAULT_PREVIEW_PASSCODE = "20268899";
+  const BIO_STORAGE_KEY = "etn_founder_bio_enrolled_v4_2";
+  const BIO_CRED_KEY = "etn_founder_bio_cred_id_v4_2";
+  const SESSION_KEY = "etn_founder_session_v4";
+  let failedAttempts = 0;
+
+  async function sha256Hex(str) {
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    return "fallback_" + str;
+  }
+
+  function base64UrlToBuffer(b64url) {
+    const pad = "=".repeat((4 - (b64url.length % 4)) % 4);
+    const b64 = (b64url + pad).replace(/-/g, "+").replace(/_/g, "/");
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes.buffer;
+  }
+
+  function bufferToBase64Url(buf) {
+    const bytes = new Uint8Array(buf);
+    let str = "";
+    for (let i = 0; i < bytes.length; i++) str += String.fromCharCode(bytes[i]);
+    return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function isBioEnrolled() {
+    try {
+      const enrolled = localStorage.getItem(BIO_STORAGE_KEY) === "1";
+      const credId = localStorage.getItem(BIO_CRED_KEY) || "";
+      return enrolled && credId.length > 10 && !credId.startsWith("bio_");
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function completeLoginAndRedirect(methodLabel) {
+    const token = {
+      ok: true,
+      method: methodLabel,
+      issuedAt: Date.now(),
+      expiresAt: Date.now() + 8 * 60 * 60 * 1000,
+    };
+    try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(token)); } catch (_) {}
+    window.location.replace("./dashboard.html");
+  }
+
+  const MOON_ICON = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SUN_ICON = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+  function syncLoginThemeIcon() {
+    const isDark = document.body.classList.contains("dark-mode");
+    const btn = document.getElementById("loginThemeBtn");
+    if (btn) btn.innerHTML = isDark ? SUN_ICON : MOON_ICON;
+  }
+  try {
+    if (localStorage.getItem("etn_founder_theme") === "dark") document.body.classList.add("dark-mode");
+  } catch (_) {}
+  syncLoginThemeIcon();
+  document.getElementById("loginThemeBtn").addEventListener("click", () => {
+    const isDark = document.body.classList.toggle("dark-mode");
+    try { localStorage.setItem("etn_founder_theme", isDark ? "dark" : "warm"); } catch (_) {}
+    syncLoginThemeIcon();
+  });
+
+  if (new URLSearchParams(window.location.search).get("locked") === "1") {
+    const notice = document.getElementById("autoLockNotice");
+    if (notice) notice.classList.remove("hidden");
+  }
+
+  if (isBioEnrolled()) {
+    document.getElementById("fingerprintUnlockWrap").classList.remove("hidden");
+  }
+
+  document.getElementById("togglePassVisBtn").addEventListener("click", () => {
+    const inp = document.getElementById("founderPassInput");
+    const isPwd = inp.type === "password";
+    inp.type = isPwd ? "text" : "password";
+    document.getElementById("togglePassVisBtn").textContent = isPwd ? "Hide" : "Show";
+  });
+
+  document.getElementById("founderLoginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const errEl = document.getElementById("loginErrorMsg");
+    const btn = document.getElementById("unlockPassBtn");
+    if (failedAttempts >= 5) {
+      errEl.textContent = "Too many failed attempts. Reload later or use Fingerprint.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+    const raw = document.getElementById("founderPassInput").value.trim();
+    if (raw.length !== FOUNDER_PASSCODE_LENGTH) {
+      errEl.textContent = `Passcode must be exactly ${FOUNDER_PASSCODE_LENGTH} characters.`;
+      errEl.classList.remove("hidden");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Verifying...";
+    let verified = false;
+
+    if (window.location.protocol === "https:") {
+      try {
+        const res = await fetch("/api/founder/auth", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ passcode: raw }),
+        });
+        if (res.ok) verified = true;
+        else if (res.status === 401) verified = false;
+        else throw new Error("FALLBACK");
+      } catch (_) {
+        verified = (await sha256Hex(raw)) === (await sha256Hex(DEFAULT_PREVIEW_PASSCODE));
+      }
+    } else {
+      verified = (await sha256Hex(raw)) === (await sha256Hex(DEFAULT_PREVIEW_PASSCODE));
+    }
+
+    if (verified) {
+      completeLoginAndRedirect("8-Digit Founder Passcode");
+    } else {
+      failedAttempts += 1;
+      errEl.textContent = `Invalid 8-digit passcode (${failedAttempts}/5 attempts).`;
+      errEl.classList.remove("hidden");
+      btn.disabled = false;
+      btn.textContent = "Verify & Open Founder App";
+    }
+  });
+
+  document.getElementById("unlockFingerprintBtn").addEventListener("click", async () => {
+    const btn = document.getElementById("unlockFingerprintBtn");
+    const label = document.getElementById("fingerprintBtnText");
+    const errEl = document.getElementById("loginErrorMsg");
+    errEl.classList.add("hidden");
+
+    const savedCredId = (() => {
+      try { return localStorage.getItem(BIO_CRED_KEY) || ""; } catch (_) { return ""; }
+    })();
+
+    if (!window.isSecureContext || !window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.get) {
+      errEl.textContent = "Fingerprint sensor requires HTTPS and a WebAuthn-supported browser. Please use your 8-digit passcode.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+
+    if (!savedCredId || savedCredId.startsWith("bio_")) {
+      errEl.textContent = "No valid fingerprint registered on this device. Log in with your 8-digit passcode and re-enroll Fingerprint.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+
+    btn.disabled = true;
+    label.textContent = "Scanning Fingerprint...";
+
+    try {
+      const challenge = new Uint8Array(32);
+      window.crypto.getRandomValues(challenge);
+      const rawId = base64UrlToBuffer(savedCredId);
+      const publicKey = {
+        challenge,
+        allowCredentials: [{ id: rawId, type: "public-key", transports: ["internal"] }],
+        userVerification: "required",
+        timeout: 60000,
+      };
+      if (window.location.hostname) {
+        publicKey.rpId = window.location.hostname;
+      }
+
+      const assertion = await navigator.credentials.get({ publicKey });
+      if (
+        !assertion ||
+        !assertion.response ||
+        !assertion.response.signature ||
+        assertion.response.signature.byteLength === 0 ||
+        !assertion.response.authenticatorData ||
+        bufferToBase64Url(assertion.rawId) !== savedCredId
+      ) {
+        throw new Error("INVALID_ASSERTION");
+      }
+
+      completeLoginAndRedirect("Fingerprint Biometric Sensor");
+    } catch (err) {
+      btn.disabled = false;
+      label.textContent = "Unlock with Fingerprint Sensor";
+      if (err && err.name === "NotAllowedError") {
+        errEl.textContent = "Fingerprint verification cancelled or timed out. Scan your finger again or use your 8-digit passcode.";
+      } else {
+        errEl.textContent = "Fingerprint verification failed. Please try again or use your 8-digit passcode.";
+      }
+      errEl.classList.remove("hidden");
+    }
+  });
+
+  if ("serviceWorker" in navigator && window.location.protocol === "https:") {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }
+  // Native browser install popup allowed on Chrome/Desktop without cluttering UI buttons
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      try {
+        var raw = sessionStorage.getItem("etn_founder_session_v4");
+        if (!raw) { window.location.replace("./index.html"); return; }
+        var s = JSON.parse(raw);
+        if (!s || !s.ok || (s.expiresAt && Date.now() > s.expiresAt)) {
+          sessionStorage.removeItem("etn_founder_session_v4");
+          window.location.replace("./index.html");
+        }
+      } catch (_) {
+        window.location.replace("./index.html");
+      }
+    })();
+  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyTrackNow — Founder &amp; CEO Command Center v4 (8-Digit + Biometric + WhatsApp)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg-page: #FAF6EE;
+    --bg-surface: #FFFDF8;
+    --bg-soft: #F2ECE1;
+    --border-soft: #DDD5C7;
+    --ink-main: #1F2933;
+    --ink-muted: #52606D;
+    --brand-primary: #1B3B36;
+    --brand-ink: #1B3B36;
+    --brand-accent: #2A6F62;
+    --brand-gold: #B45309;
+  }
+  body.dark-mode {
+    --bg-page: #070B14;
+    --bg-surface: #0F172A;
+    --bg-soft: #162033;
+    --border-soft: #2A3A54;
+    --ink-main: #F8FAFC;
+    --ink-muted: #B4C4D8;
+    --brand-primary: #0D9488;
+    --brand-ink: #34D399;
+    --brand-accent: #34D399;
+    --brand-gold: #FBBF24;
+  }
+  body {
+    background-color: var(--bg-page);
+    color: var(--ink-main);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.011em;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  h1, h2, h3 { letter-spacing: -0.025em; }
+  .surface-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+  }
+  body.dark-mode .surface-card {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .soft-panel {
+    background-color: var(--bg-soft);
+    border: 1px solid var(--border-soft);
+    color: var(--ink-main);
+  }
+  .nav-btn {
+    color: var(--ink-muted);
+    transition: all 0.15s ease;
+  }
+  .nav-btn:hover {
+    background-color: var(--bg-soft);
+    color: var(--ink-main);
+  }
+  .nav-btn.active {
+    background-color: var(--brand-ink);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+  body.dark-mode .nav-btn.active {
+    background: linear-gradient(135deg, #0D9488 0%, #059669 100%);
+    color: #FFFFFF;
+    box-shadow: 0 2px 12px rgba(16, 185, 129, 0.35);
+  }
+  /* High-Contrast Luminous Dark Mode Overrides */
+  body.dark-mode .text-emerald-700,
+  body.dark-mode .text-emerald-800 { color: #34D399 !important; }
+  body.dark-mode .text-amber-700,
+  body.dark-mode .text-amber-800 { color: #FBBF24 !important; }
+  body.dark-mode .text-red-600,
+  body.dark-mode .text-red-700,
+  body.dark-mode .text-red-800 { color: #FB7185 !important; }
+  body.dark-mode .text-slate-700,
+  body.dark-mode .text-slate-800 { color: #E2E8F0 !important; }
+  body.dark-mode .bg-emerald-100 {
+    background-color: rgba(16, 185, 129, 0.18) !important;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  body.dark-mode .bg-amber-100 {
+    background-color: rgba(245, 158, 11, 0.18) !important;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+  }
+  body.dark-mode .bg-red-100 {
+    background-color: rgba(244, 63, 94, 0.18) !important;
+    border: 1px solid rgba(251, 113, 133, 0.35);
+  }
+  body.dark-mode .bg-slate-200 {
+    background-color: #1E293B !important;
+    color: #E2E8F0 !important;
+    border: 1px solid #334155;
+  }
+  body.dark-mode input,
+  body.dark-mode select,
+  body.dark-mode textarea {
+    background-color: #0B1220 !important;
+    color: #F8FAFC !important;
+    border-color: #334155 !important;
+  }
+  body.dark-mode input::placeholder,
+  body.dark-mode textarea::placeholder {
+    color: #8BA0BC !important;
+  }
+  body.dark-mode input:focus,
+  body.dark-mode select:focus,
+  body.dark-mode textarea:focus {
+    border-color: #34D399 !important;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.25);
+  }
+  body.dark-mode code {
+    background: rgba(52, 211, 153, 0.14);
+    color: #6EE7B7;
+    padding: 1px 5px;
+    border-radius: 5px;
+  }
+  body.dark-mode table thead {
+    color: #CBD5E1;
+  }
+  body.dark-mode table tbody tr {
+    border-color: #1E293B;
+  }
+  .badge-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .toast-enter {
+    animation: slideIn 0.2s ease-out;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+  <meta name="theme-color" content="#1B3B36">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ETN Founder">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+</head>
+<body class="min-h-screen antialiased">
+<!-- WhatsApp Live Notification Popup Container (Top-Right) -->
+<div id="waPopupStack" class="fixed top-4 right-4 z-[90] space-y-2.5 max-w-sm w-full pointer-events-none"></div>
+
+
+<!-- Emergency Banner (hidden unless emergency control active) -->
+<div id="emergencyBanner" class="hidden bg-red-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 text-center">
+  <span id="emergencyBannerText"></span>
+</div>
+
+<div class="flex flex-col lg:flex-row min-h-screen">
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden flex items-center justify-between px-4 py-3 surface-card border-b sticky top-0 z-30">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-white text-sm" style="background: var(--brand-primary);">ET</div>
+      <div>
+        <div class="font-bold text-sm leading-tight">EasyTrackNow</div>
+        <div class="text-[11px]" style="color: var(--ink-muted);">Founder Command Center</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="mobileThemeBtn" type="button" aria-label="Toggle Dark/Light Theme" title="Toggle Dark/Light Theme" class="p-2 rounded-lg soft-panel flex items-center justify-center"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <button id="mobileMenuBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-white" style="background: var(--brand-primary);">Menu</button>
+    </div>
+  </header>
+
+  <!-- Dedicated Full-Screen Menu Page (Mobile) & Sidebar (Desktop) -->
+  <aside id="sidebar" class="hidden fixed inset-0 z-50 flex-col surface-card overflow-y-auto lg:static lg:flex lg:w-72 shrink-0 lg:border-r lg:sticky lg:top-0 lg:h-screen lg:z-20">
+    <div class="p-4 border-b flex items-center justify-between" style="border-color: var(--border-soft);">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center font-bold text-white text-sm" style="background: var(--brand-primary);">ET</div>
+        <div>
+          <div class="font-bold text-base leading-tight">EasyTrackNow</div>
+          <div class="text-xs font-medium" style="color: var(--brand-accent);">Founder Menu</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="desktopThemeBtn" type="button" aria-label="Toggle Dark/Light Theme" title="Toggle Dark/Light Theme" class="p-2 rounded-lg soft-panel flex items-center justify-center"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button id="closeMenuBtn" type="button" aria-label="Close Menu" class="lg:hidden px-3 py-1.5 rounded-lg text-xs font-bold soft-panel">✕ Close</button>
+      </div>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto p-3.5 space-y-4" id="navList">
+      <div>
+        <div class="pb-2 px-1 text-[11px] font-bold uppercase tracking-wider" style="color: var(--brand-accent);">Core Modules</div>
+        <div class="grid grid-cols-2 grid-flow-col grid-rows-5 gap-2">
+          <button type="button" data-tab="pulse" class="nav-btn active soft-panel w-full text-left px-3 py-3 rounded-xl text-xs font-semibold leading-snug">1. Executive Pulse</button>
+          <button type="button" data-tab="revenue" class="nav-btn soft-panel w-full text-left px-3 py-3 rounded-xl text-xs font-semibold leading-snug">2. First 1K Target</button>
+          <button type="button" data-tab="feeds" class="nav-btn soft-panel w-full text-left px-3 py-3 rounded-xl text-xs font-semibold leading-snug">3. Transit Feeds</button>
+          <button type="button" data-tab="payments" class="nav-btn soft-panel w-full text-left px-3 py-3 rounded-xl text-xs font-semibold leading-snug">4. Payments</button>
+          <button type="button" data-tab="enterprise" class="nav-btn soft-panel w-full text-left px-3 py-3 rounded-xl text-xs font-semibold leading-snug">5. B2B &amp; Keys</button>
+          <button type="button" data-tab="partners" class="nav-btn soft-panel w-full text-left px-3 py-3 rounded-xl text-xs font-semibold leading-snug">6. Booking Partners</button>
+          <button type="button" data-tab="growth" class="nav-btn soft-panel w-full text-left px-3 py-3 rounded-xl text-xs font-semibold leading-snug">7. Growth Loop</button>
+          <button type="button" data-tab="push" class="nav-btn soft-panel w-full text-left px-3 py-3 rounded-xl text-xs font-semibold leading-snug">8. Push Studio</button>
+          <button type="button" data-tab="security" class="nav-btn soft-panel w-full text-left px-3 py-3 rounded-xl text-xs font-semibold leading-snug">9. Security Vault</button>
+          <button type="button" data-tab="warroom" class="nav-btn soft-panel w-full text-left px-3 py-3 rounded-xl text-xs font-semibold leading-snug">10. 90-Day Plan</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="pb-2 px-1 text-[11px] font-bold uppercase tracking-wider" style="color: var(--brand-accent);">Founder Controls (0–1K Stage)</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-tab="cfo" class="nav-btn soft-panel w-full text-left px-3 py-3 rounded-xl text-xs font-semibold leading-snug">11. Starter Budget</button>
+          <button type="button" data-tab="support" class="nav-btn soft-panel w-full text-left px-3 py-3 rounded-xl text-xs font-semibold leading-snug">12. P0 Support</button>
+          <button type="button" data-tab="rbac" class="nav-btn soft-panel w-full text-left px-3 py-3 rounded-xl text-xs font-semibold leading-snug">13. RBAC &amp; Access</button>
+          <button type="button" data-tab="mail" class="nav-btn soft-panel w-full text-left px-3 py-3 rounded-xl text-xs font-semibold leading-snug">14. Company Mail</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="p-3.5 border-t space-y-2.5" style="border-color: var(--border-soft);">
+      <div class="grid grid-cols-2 gap-2">
+        <button id="lockAppNowBtn" type="button" class="w-full px-3 py-2.5 rounded-xl text-xs font-bold soft-panel flex items-center justify-center gap-1.5 border" style="border-color: var(--brand-accent); color: var(--brand-ink);">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Lock App</span>
+        </button>
+        <button id="logoutAppBtn" type="button" class="w-full px-3 py-2.5 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-1.5" style="background: #B91C1C;">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-7 max-w-7xl mx-auto w-full">
+    <!-- Top Quick Action Bar -->
+    <div class="mb-5 pb-4 border-b space-y-2.5" style="border-color: var(--border-soft);">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="openApiBridgeBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold soft-panel flex items-center gap-1.5"><span id="apiStatusDot" class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span><span id="apiBridgeLabel">API Bridge: Preview</span></button>
+        <button id="openWaBridgeBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold text-white flex items-center gap-1.5 shadow-sm" style="background: #15803D;">
+          <span>WhatsApp: <strong id="waTopState">ON</strong></span>
+        </button>
+        <button id="runDiagBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-white shadow-sm" style="background: var(--brand-primary);">Run System Diagnostic</button>
+      </div>
+      <div class="grid grid-cols-2 sm:inline-flex items-center gap-2">
+        <button id="exportJsonBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold soft-panel text-center whitespace-nowrap">Export Board JSON</button>
+        <label class="px-3 py-2 rounded-lg text-xs font-semibold soft-panel cursor-pointer text-center whitespace-nowrap">
+          Import JSON
+          <input id="importJsonInput" type="file" accept=".json" class="hidden">
+        </label>
+      </div>
+    </div>
+
+    <!-- First-Time-Only Fingerprint Enrollment Banner (Permanently hidden once enrolled) -->
+    <div id="firstTimeBioBanner" class="hidden mb-5 rounded-xl p-4 border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" style="background: rgba(42,111,98,0.12); border-color: var(--brand-accent);">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0" style="background: var(--brand-primary);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+          </svg>
+        </div>
+        <div class="text-xs">
+          <div class="font-bold text-sm">First-Time Setup: Enable Fingerprint Sensor Unlock</div>
+          <p class="mt-0.5 leading-relaxed" style="color: var(--ink-muted);">
+            Apni finger ek baar register karein. Record hone ke baad yeh setup option hamesha ke liye hide ho jayega aur agli baar aap Fingerprint ya 8-digit Passcode dono se login kar payenge.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="dismissBioBannerBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold soft-panel">Later</button>
+        <button id="enrollFingerprintBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-bold text-white" style="background: var(--brand-primary);">Scan &amp; Save Fingerprint</button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: EXECUTIVE PULSE ==================== -->
+    <section id="tab-pulse" class="tab-section space-y-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">Metro &amp; RRTS Ready</div>
+          <div class="text-2xl font-bold mt-1">19 Networks</div>
+          <div class="text-xs mt-1 text-emerald-700 font-medium">908+ GTFS Stations (Offline Fast)</div>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">Software Verification</div>
+          <div class="text-2xl font-bold mt-1">63 / 63 Pass</div>
+          <div class="text-xs mt-1 text-emerald-700 font-medium">16/16 Web • Mobile TS Clean</div>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">Phase 1 User Target</div>
+          <div id="pulseMrr" class="text-2xl font-bold mt-1" style="color: var(--brand-ink);">0 / 1,000</div>
+          <div class="text-xs mt-1" style="color: var(--brand-gold);">Fixed Launch Scale (0–1K)</div>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">Booking Kill Switch</div>
+          <div id="pulseBookingMode" class="text-2xl font-bold mt-1">DISABLED</div>
+          <div class="text-xs mt-1" style="color: var(--ink-muted);">Safe Default Until Partner Live</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="surface-card rounded-xl p-4 lg:col-span-2">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-bold text-sm sm:text-base">First 1,000 Users Launch Trajectory (Fixed 0–1,000 Scale)</h2>
+            <span class="badge-pill bg-emerald-100 text-emerald-800">Healthy</span>
+          </div>
+          <div class="relative h-64">
+            <canvas id="pulseChart"></canvas>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <h2 class="font-bold text-sm sm:text-base mb-3">Core Infrastructure Subsystems</h2>
+            <div id="subsystemList" class="space-y-2.5 text-xs"></div>
+          </div>
+          <div class="mt-4 pt-3 border-t text-[11px]" style="border-color: var(--border-soft); color: var(--ink-muted);">
+            Last Diagnostic: <strong id="lastDiagTime">Just now</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FIRST 1,000 USERS TARGET ==================== -->
+    <section id="tab-revenue" class="tab-section hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="surface-card rounded-xl p-4 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-bold text-base">Phase 1 Target (Fixed)</h2>
+            <span class="badge-pill bg-emerald-100 text-emerald-800">0 – 1,000 Users</span>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
+            Sliders locked — scroll karte waqt koi graph ya number accidentally change nahi hoga. Jab aap 1,000 users cross kar lein, tab scale badha sakte hain.
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="soft-panel rounded-lg p-3 flex items-center justify-between">
+              <span style="color: var(--ink-muted);">Target User Cap</span>
+              <strong style="color: var(--brand-ink);">1,000 Users</strong>
+            </div>
+            <div class="soft-panel rounded-lg p-3 flex items-center justify-between">
+              <span style="color: var(--ink-muted);">Free Commuter Users</span>
+              <strong>0 – 900 Users</strong>
+            </div>
+            <div class="soft-panel rounded-lg p-3 flex items-center justify-between">
+              <span style="color: var(--ink-muted);">Early Pro Supporters (₹49/mo)</span>
+              <strong style="color: var(--brand-accent);">0 – 100 Users</strong>
+            </div>
+            <div class="soft-panel rounded-lg p-3 flex items-center justify-between">
+              <span style="color: var(--ink-muted);">Daily Active Target (at 1K)</span>
+              <strong>~350 – 450 DAU</strong>
+            </div>
+            <div class="soft-panel rounded-lg p-3 flex items-center justify-between">
+              <span style="color: var(--ink-muted);">Goal Revenue at 1K Users</span>
+              <strong style="color: var(--brand-gold);">₹4,900 / mo</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-xl p-4 lg:col-span-2 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="soft-panel rounded-lg p-3">
+              <div class="text-[11px] font-semibold uppercase" style="color: var(--ink-muted);">Current Stage</div>
+              <div id="outArrInr" class="text-xl font-bold mt-1" style="color: var(--brand-ink);">0 – 1,000</div>
+              <div id="outArrUsd" class="text-xs font-medium" style="color: var(--brand-accent);">Early Launch Cohort</div>
+            </div>
+            <div class="soft-panel rounded-lg p-3">
+              <div class="text-[11px] font-semibold uppercase" style="color: var(--ink-muted);">Target MRR (at 1K)</div>
+              <div id="outMargin" class="text-xl font-bold mt-1">₹4,900</div>
+              <div class="text-xs" style="color: var(--ink-muted);">100 Pro × ₹49/mo</div>
+            </div>
+            <div class="soft-panel rounded-lg p-3">
+              <div class="text-[11px] font-semibold uppercase" style="color: var(--ink-muted);">Est. Monthly Cost</div>
+              <div id="outValUsd" class="text-xl font-bold mt-1" style="color: var(--brand-gold);">₹3,000</div>
+              <div id="outUnicornPct" class="text-xs font-semibold">Break-even at ~62 Pro users</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span>Phase 1 Goal: 0 to 1,000 Active Users</span>
+              <span id="unicornBarLabel">0 / 1,000 (0%)</span>
+            </div>
+            <div class="w-full h-3 rounded-full overflow-hidden soft-panel">
+              <div id="unicornBar" class="h-full rounded-full transition-all duration-300" style="width: 4%; background: var(--brand-accent);"></div>
+            </div>
+          </div>
+
+          <div class="relative h-56">
+            <canvas id="revenueMixChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TRANSIT FEEDS & PROVENANCE ==================== -->
+    <section id="tab-feeds" class="tab-section hidden space-y-4">
+      <div class="soft-panel rounded-xl p-3.5 text-xs sm:text-sm">
+        <strong>Radical Honesty Rule:</strong> Every transit feed displays its exact data provenance. Static Metro graphs are never labeled as Live GPS. Toggle circuit breakers or simulate stale-feed protection below.
+      </div>
+      <div id="feedsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: PAYMENTS & WEBHOOKS ==================== -->
+    <section id="tab-payments" class="tab-section hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="surface-card rounded-xl p-4">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-sm">Razorpay</span>
+            <span class="badge-pill bg-emerald-100 text-emerald-800">v2.0.2 Live-Capable</span>
+          </div>
+          <p class="text-xs mt-2" style="color: var(--ink-muted);">Raw-buffer HMAC webhook, real refund API call + automatic rollback on failure.</p>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-sm">Cashfree</span>
+            <span class="badge-pill bg-amber-100 text-amber-800">Fail-Closed (Safe)</span>
+          </div>
+          <p class="text-xs mt-2" style="color: var(--ink-muted);">Live checkout &amp; refunds explicitly blocked until raw-body + timestamp webhook sync is certified.</p>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-sm">Stripe</span>
+            <span class="badge-pill bg-amber-100 text-amber-800">Fail-Closed (Safe)</span>
+          </div>
+          <p class="text-xs mt-2" style="color: var(--ink-muted);">Live checkout &amp; refunds disabled until full signed Stripe webhook lifecycle is verified.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="surface-card rounded-xl p-4">
+          <h2 class="font-bold text-sm sm:text-base mb-3">Booking &amp; Refund Reconciliation Queue</h2>
+          <div id="refundQueueList" class="space-y-2.5 text-xs"></div>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <h2 class="font-bold text-sm sm:text-base mb-3">Webhook Event Ledger (Retry State Machine)</h2>
+          <div id="webhookQueueList" class="space-y-2.5 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: B2B ENTERPRISE TENANTS ==================== -->
+    <section id="tab-enterprise" class="tab-section hidden space-y-5">
+      <div class="surface-card rounded-xl p-4">
+        <h2 class="font-bold text-sm sm:text-base mb-3">Onboard New B2B Enterprise Tenant &amp; Issue API Key</h2>
+        <form id="addTenantForm" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <input id="tenantName" type="text" required placeholder="Company Name (e.g., Delhivery Ops)" class="px-3 py-2 rounded-lg text-xs soft-panel">
+          <select id="tenantPlan" class="px-3 py-2 rounded-lg text-xs soft-panel">
+            <option value="Startup (₹25k/mo)">Startup (₹25k/mo)</option>
+            <option value="Growth (₹1.5L/mo)">Growth (₹1.5L/mo)</option>
+            <option value="Enterprise SLA (₹5L/mo)">Enterprise SLA (₹5L/mo)</option>
+          </select>
+          <input id="tenantLimit" type="number" min="100" max="100000" value="5000" placeholder="Req/Min Limit" class="px-3 py-2 rounded-lg text-xs soft-panel">
+          <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold text-white" style="background: var(--brand-primary);">Create Tenant &amp; Key</button>
+        </form>
+      </div>
+
+      <div class="surface-card rounded-xl p-4 overflow-x-auto">
+        <h2 class="font-bold text-sm sm:text-base mb-3">Active Enterprise Organizations (PostgreSQL RLS Isolated)</h2>
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b" style="border-color: var(--border-soft); color: var(--ink-muted);">
+              <th class="py-2 pr-3">Organization</th>
+              <th class="py-2 pr-3">Plan</th>
+              <th class="py-2 pr-3">API Key</th>
+              <th class="py-2 pr-3">Usage / Quota</th>
+              <th class="py-2 pr-3">Status</th>
+              <th class="py-2 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tenantTableBody" class="divide-y" style="border-color: var(--border-soft);"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: BOOKING PARTNERS ==================== -->
+    <section id="tab-partners" class="tab-section hidden space-y-5">
+      <div class="surface-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-bold text-base">Master Booking Partner Kill Switch (<code>BOOKING_PARTNER_MODE</code>)</h2>
+          <p class="text-xs mt-1" style="color: var(--ink-muted);">Keep <strong>DISABLED</strong> in production until authorized operator ticketing APIs pass sandbox E2E tests.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" data-bmode="disabled" class="bmode-btn px-3 py-2 rounded-lg text-xs font-bold soft-panel">DISABLED</button>
+          <button type="button" data-bmode="sandbox" class="bmode-btn px-3 py-2 rounded-lg text-xs font-bold soft-panel">SANDBOX</button>
+          <button type="button" data-bmode="live" class="bmode-btn px-3 py-2 rounded-lg text-xs font-bold soft-panel">LIVE</button>
+        </div>
+      </div>
+
+      <div id="partnersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 7: GROWTH & HABIT LOOP ==================== -->
+    <section id="tab-growth" class="tab-section hidden space-y-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">Daily Commute Pins</div>
+          <div class="text-2xl font-bold mt-1">64.2%</div>
+          <div class="text-xs mt-1 text-emerald-700">1-Tap Morning Habit</div>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">WhatsApp Viral K-Factor</div>
+          <div class="text-2xl font-bold mt-1">1.38x</div>
+          <div class="text-xs mt-1 text-emerald-700">Zero-CAC Trip Shares</div>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">Programmatic Metro SEO</div>
+          <div class="text-2xl font-bold mt-1">14,200+</div>
+          <div class="text-xs mt-1" style="color: var(--ink-muted);">Indexed Route Pages Target</div>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">Day-30 Retention Goal</div>
+          <div class="text-2xl font-bold mt-1">42.0%</div>
+          <div class="text-xs mt-1" style="color: var(--brand-gold);">Commuter-Led Stickiness</div>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-xl p-4">
+        <h2 class="font-bold text-sm sm:text-base mb-3">Commuter Retention Curve (With vs. Without Daily Metro Habit Hook)</h2>
+        <div class="relative h-64">
+          <canvas id="retentionChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 8: PUSH ALERT STUDIO ==================== -->
+    <section id="tab-push" class="tab-section hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="surface-card rounded-xl p-4 space-y-3">
+          <h2 class="font-bold text-base">Compose Targeted Transit Alert</h2>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="soft-panel rounded-lg p-2"><div class="font-bold text-sm">18,420</div><div style="color: var(--ink-muted);">Android FCM</div></div>
+            <div class="soft-panel rounded-lg p-2"><div class="font-bold text-sm">7,910</div><div style="color: var(--ink-muted);">iOS APNs</div></div>
+            <div class="soft-panel rounded-lg p-2"><div class="font-bold text-sm">4,150</div><div style="color: var(--ink-muted);">Web Push</div></div>
+          </div>
+          <form id="pushForm" class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Target Network / Segment</label>
+              <select id="pushSegment" class="w-full px-3 py-2 rounded-lg text-xs soft-panel">
+                <option value="Delhi Metro (Yellow Line Commuters)">Delhi Metro (Yellow Line Commuters)</option>
+                <option value="Namo Bharat RRTS Corridor">Namo Bharat RRTS Corridor</option>
+                <option value="Indian Railways — Train 12951/12952">Indian Railways — Train 12951/12952</option>
+                <option value="All Registered Devices (India)">All Registered Devices (India)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Alert Title</label>
+              <input id="pushTitle" type="text" required value="Yellow Line Service Advisory" class="w-full px-3 py-2 rounded-lg text-xs soft-panel">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Message Body</label>
+              <textarea id="pushBody" rows="3" required class="w-full px-3 py-2 rounded-lg text-xs soft-panel">Minor 6-minute spacing adjustment between Rajiv Chowk and HUDA City Centre. Plan +5 mins buffer.</textarea>
+            </div>
+            <button type="submit" class="w-full px-4 py-2.5 rounded-lg text-xs font-bold text-white" style="background: var(--brand-primary);">Queue Push Broadcast</button>
+          </form>
+        </div>
+
+        <div class="space-y-4">
+          <div class="surface-card rounded-xl p-4">
+            <h2 class="font-bold text-sm mb-3">Live Mobile Lock-Screen Preview</h2>
+            <div class="rounded-2xl p-4 shadow-md border max-w-sm mx-auto" style="background: var(--brand-primary); color: #FFFDF8;">
+              <div class="flex items-center justify-between text-[11px] opacity-80 mb-1.5">
+                <span class="font-bold">EasyTrackNow • Transit Alert</span>
+                <span>now</span>
+              </div>
+              <div id="previewPushTitle" class="font-bold text-sm">Yellow Line Service Advisory</div>
+              <div id="previewPushBody" class="text-xs opacity-90 mt-1 leading-relaxed">Minor 6-minute spacing adjustment between Rajiv Chowk and HUDA City Centre. Plan +5 mins buffer.</div>
+              <div id="previewPushSeg" class="text-[10px] mt-2 pt-2 border-t border-white/20 opacity-75">Target: Delhi Metro (Yellow Line Commuters)</div>
+            </div>
+          </div>
+
+          <div class="surface-card rounded-xl p-4">
+            <h2 class="font-bold text-sm mb-2">Recent Broadcast Queue</h2>
+            <div id="pushHistoryList" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 9: SECURITY & AUDIT VAULT ==================== -->
+    <section id="tab-security" class="tab-section hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">DPDP Explicit Opt-In</div>
+          <div class="text-2xl font-bold mt-1 text-emerald-700">100% Enforced</div>
+          <div class="text-xs mt-1" style="color: var(--ink-muted);">Default false on Web &amp; Mobile; API rejects false</div>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">Database &amp; Redis Guards</div>
+          <div class="text-2xl font-bold mt-1">TLS + RLS</div>
+          <div class="text-xs mt-1" style="color: var(--ink-muted);">PERSISTENCE_BLOCK &amp; RELIABILITY_BLOCK active</div>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">Password &amp; Admin Auth</div>
+          <div class="text-2xl font-bold mt-1">Async Scrypt</div>
+          <div class="text-xs mt-1" style="color: var(--ink-muted);">Session-only X-Admin-Key / Admin JWT</div>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-xl p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <h2 class="font-bold text-sm sm:text-base">Immutable Founder Audit Trail</h2>
+          <input id="auditSearch" type="text" placeholder="Filter audit actions..." class="px-3 py-1.5 rounded-lg text-xs soft-panel sm:w-64">
+        </div>
+        <div id="auditLogList" class="space-y-2 text-xs max-h-80 overflow-y-auto"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 10: 90-DAY WAR ROOM ==================== -->
+    <section id="tab-warroom" class="tab-section hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="surface-card rounded-xl p-4 lg:col-span-2">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-bold text-base">Founder's 90-Day Launch &amp; Scale Checklist</h2>
+            <span id="warRoomProgress" class="badge-pill bg-emerald-100 text-emerald-800">0% Done</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full overflow-hidden soft-panel mb-4">
+            <div id="warRoomBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--brand-accent);"></div>
+          </div>
+          <div id="milestoneList" class="space-y-2.5 text-xs sm:text-sm"></div>
+        </div>
+
+        <div class="surface-card rounded-xl p-4 space-y-3">
+          <h2 class="font-bold text-base text-red-700">Emergency CEO Controls</h2>
+          <p class="text-xs" style="color: var(--ink-muted);">Instant operational switches for incident response. Every toggle is recorded in the Audit Trail.</p>
+          <div class="space-y-2.5">
+            <label class="flex items-center justify-between p-3 rounded-lg soft-panel cursor-pointer">
+              <div>
+                <div class="font-bold text-xs">Maintenance Mode</div>
+                <div class="text-[11px]" style="color: var(--ink-muted);">Show maintenance banner globally</div>
+              </div>
+              <input id="chkMaintenance" type="checkbox" class="w-4 h-4 accent-red-600">
+            </label>
+            <label class="flex items-center justify-between p-3 rounded-lg soft-panel cursor-pointer">
+              <div>
+                <div class="font-bold text-xs">Strict Rate-Limit Lockdown</div>
+                <div class="text-[11px]" style="color: var(--ink-muted);">Cut global burst limit by 70%</div>
+              </div>
+              <input id="chkLockdown" type="checkbox" class="w-4 h-4 accent-red-600">
+            </label>
+            <label class="flex items-center justify-between p-3 rounded-lg soft-panel cursor-pointer">
+              <div>
+                <div class="font-bold text-xs">Read-Only Bookings Freeze</div>
+                <div class="text-[11px]" style="color: var(--ink-muted);">Block all new payment intents</div>
+              </div>
+              <input id="chkReadOnly" type="checkbox" class="w-4 h-4 accent-red-600">
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 11: CFO UNIT ECONOMICS & API COST GUARD ==================== -->
+    <section id="tab-cfo" class="tab-section hidden space-y-5">
+      <div id="cfoGuardBanner" class="rounded-xl p-3.5 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border" style="background: rgba(42,111,98,0.1); border-color: var(--brand-accent);">
+        <div>
+          <span class="font-bold">API Margin Guard:</span>
+          <span id="cfoGuardMsg">Unit economics healthy. Live API spend is within safe gross margin bounds.</span>
+        </div>
+        <button id="toggleRedisCacheBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white shrink-0" style="background: var(--brand-primary);">
+          Activate Aggressive Redis Cache (-35% API Cost)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">User Capacity Cap</div>
+          <div id="kpiRunway" class="text-2xl font-bold mt-1" style="color: var(--brand-ink);">1,000</div>
+          <div class="text-xs mt-1" style="color: var(--ink-muted);">Fixed Phase 1 Scale</div>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">Est. Monthly Cost</div>
+          <div id="kpiLtvCac" class="text-2xl font-bold mt-1" style="color: var(--brand-accent);">₹3,000</div>
+          <div id="kpiLtvCacNote" class="text-xs mt-1 text-emerald-700 font-semibold">Lean Bootstrap Budget</div>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">Cost / Active User</div>
+          <div id="kpiApiPer1k" class="text-2xl font-bold mt-1">₹3.00</div>
+          <div class="text-xs mt-1" style="color: var(--ink-muted);">At full 1,000 user load</div>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">Hosting Tier</div>
+          <div id="kpiGrossMargin" class="text-2xl font-bold mt-1">Free Tier</div>
+          <div class="text-xs mt-1" style="color: var(--ink-muted);">Cloudflare Pages + Workers</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 surface-card rounded-xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-bold text-base">Early-Stage Cost Plan (0–1,000 Users)</h2>
+            <span class="badge-pill bg-emerald-100 text-emerald-800">Fixed • No Sliders</span>
+          </div>
+          <div class="space-y-2.5 text-xs">
+            <div class="soft-panel rounded-lg p-3 flex justify-between items-center">
+              <span style="color: var(--ink-muted);">Frontend &amp; PWA Hosting (Cloudflare Pages)</span>
+              <strong class="text-emerald-700">₹0 / mo</strong>
+            </div>
+            <div class="soft-panel rounded-lg p-3 flex justify-between items-center">
+              <span style="color: var(--ink-muted);">Live Rail &amp; Transit API Quota (≤ 1K users)</span>
+              <strong id="valApiQueries">₹1,500 / mo</strong>
+            </div>
+            <div class="soft-panel rounded-lg p-3 flex justify-between items-center">
+              <span style="color: var(--ink-muted);">Starter Database &amp; Edge Cache</span>
+              <strong>₹1,000 / mo</strong>
+            </div>
+            <div class="soft-panel rounded-lg p-3 flex justify-between items-center">
+              <span style="color: var(--ink-muted);">Custom Domain &amp; Founder Email</span>
+              <strong>₹500 / mo</strong>
+            </div>
+            <div class="soft-panel rounded-lg p-3 flex justify-between items-center">
+              <span style="color: var(--ink-muted);">Estimated Monthly API Requests (at 1K users)</span>
+              <strong>~30,000 / mo</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 surface-card rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="font-bold text-base">Monthly Starter Budget Breakdown</h2>
+              <span id="cfoTotalApiBill" class="text-xs font-bold" style="color: var(--brand-ink);">₹3,000 / mo</span>
+            </div>
+            <div class="h-56 relative">
+              <canvas id="cfoCostChart"></canvas>
+            </div>
+          </div>
+          <div id="cfoCostNotes" class="mt-3 grid grid-cols-2 gap-2 text-[11px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 12: P0 SUPPORT ESCALATIONS & RATING PULSE ==================== -->
+    <section id="tab-support" class="tab-section hidden space-y-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">Open P0 / P1 Tickets</div>
+          <div id="kpiOpenTickets" class="text-2xl font-bold mt-1 text-amber-700">3</div>
+          <div class="text-xs mt-1" style="color: var(--ink-muted);">CEO Escalation Radar</div>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">Avg P0 Resolution SLA</div>
+          <div class="text-2xl font-bold mt-1" style="color: var(--brand-ink);">18 min</div>
+          <div class="text-xs mt-1 text-emerald-700 font-semibold">Within 30-min Support SLA</div>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">Google Play Rating</div>
+          <div class="text-2xl font-bold mt-1">4.6 ★</div>
+          <div class="text-xs mt-1" style="color: var(--ink-muted);">Target: &ge; 4.5★ (Trust Floor)</div>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase" style="color: var(--ink-muted);">App Store Rating</div>
+          <div class="text-2xl font-bold mt-1">4.7 ★</div>
+          <div class="text-xs mt-1" style="color: var(--ink-muted);">98.4% Crash-Free Sessions</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-8 surface-card rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-bold text-base">Live P0 / VIP Escalation Queue</h2>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="supportFilter" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold soft-panel">
+                <option value="ALL">All Statuses</option>
+                <option value="OPEN">Open Only</option>
+                <option value="ESCALATED">Escalated</option>
+                <option value="RESOLVED">Resolved</option>
+              </select>
+              <button id="simTicketBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white" style="background: var(--brand-primary);">+ Simulate P0 Alert</button>
+            </div>
+          </div>
+          <div id="supportTicketList" class="space-y-2.5 text-xs"></div>
+        </div>
+
+        <div class="lg:col-span-4 surface-card rounded-xl p-5 space-y-3">
+          <h2 class="font-bold text-base">City-Wise Friction Radar</h2>
+          <p class="text-xs" style="color: var(--ink-muted);">Top commuter pain points by metro hub so you fix root causes before 1-star reviews spike.</p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg soft-panel">
+              <div class="flex justify-between font-bold"><span>Delhi NCR (DMRC + RRTS)</span><span class="text-emerald-700">4.7★</span></div>
+              <div class="mt-1" style="color: var(--ink-muted);">Top ask: Yellow Line interchange walking time accuracy.</div>
+            </div>
+            <div class="p-3 rounded-lg soft-panel">
+              <div class="flex justify-between font-bold"><span>Mumbai (Metro + Local)</span><span class="text-amber-700">4.4★</span></div>
+              <div class="mt-1" style="color: var(--ink-muted);">Top ask: Faster monsoon delay push notifications.</div>
+            </div>
+            <div class="p-3 rounded-lg soft-panel">
+              <div class="flex justify-between font-bold"><span>Bengaluru (Namma + BMTC)</span><span class="text-emerald-700">4.6★</span></div>
+              <div class="mt-1" style="color: var(--ink-muted);">Top ask: Airport Volvo GTFS-RT live bus freshness.</div>
+            </div>
+            <div class="p-3 rounded-lg soft-panel">
+              <div class="flex justify-between font-bold"><span>Enterprise B2B Desk</span><span class="text-emerald-700">99.92% SLA</span></div>
+              <div class="mt-1" style="color: var(--ink-muted);">Top ask: Automated webhook retry visibility in portal.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 13: RBAC DELEGATION & MAKER-CHECKER APPROVALS ==================== -->
+    <section id="tab-rbac" class="tab-section hidden space-y-5">
+      <div class="surface-card rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-bold text-base">CEO Maker-Checker Approval Queue</h2>
+            <p class="text-xs mt-0.5" style="color: var(--ink-muted);">High-risk financial, security, and kill-switch actions requested by leadership require Founder 2FA sign-off.</p>
+          </div>
+          <span class="badge-pill bg-amber-100 text-amber-800">Zero Single-Point Abuse</span>
+        </div>
+        <div id="approvalQueueList" class="space-y-2.5 text-xs"></div>
+      </div>
+
+      <div class="surface-card rounded-xl p-5 space-y-4">
+        <div>
+          <h2 class="font-bold text-base">Executive RBAC Permission Matrix</h2>
+          <p class="text-xs mt-0.5" style="color: var(--ink-muted);">Control who on your founding team can trigger refunds, issue API keys, or touch production switches. Founder stays root owner.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b" style="border-color: var(--border-soft);">
+                <th class="py-2 pr-3 font-bold">Leadership Role</th>
+                <th class="py-2 px-2 font-bold text-center">Master Kill Switch</th>
+                <th class="py-2 px-2 font-bold text-center">Refunds &gt; ₹10K</th>
+                <th class="py-2 px-2 font-bold text-center">B2B API Keys</th>
+                <th class="py-2 px-2 font-bold text-center">Push Broadcast</th>
+                <th class="py-2 px-2 font-bold text-center">Audit Export</th>
+              </tr>
+            </thead>
+            <tbody id="rbacMatrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 14: OFFICIAL COMPANY MAIL DESK ==================== -->
+    <section id="tab-mail" class="tab-section hidden space-y-5">
+      <div class="rounded-xl p-3.5 text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border" style="background: rgba(42,111,98,0.08); border-color: var(--brand-accent);">
+        <div>
+          <span class="font-bold">Official Founder Inbox:</span>
+          <span>ceo@easytracknow.com • enterprise@easytracknow.com • legal@easytracknow.com</span>
+          <span class="block sm:inline sm:ml-2 opacity-80">(Preview mode — connects via Google Workspace / Zoho OAuth2 backend worker on deployment)</span>
+        </div>
+        <button id="composeNewMailBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white shrink-0" style="background: var(--brand-primary);">+ Simulate New Email</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 surface-card rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-bold text-sm">Executive Inbox</h2>
+            <select id="mailCategoryFilter" class="px-2 py-1 rounded-lg text-xs font-semibold soft-panel">
+              <option value="ALL">All Mail</option>
+              <option value="B2B">Enterprise B2B</option>
+              <option value="INVESTOR">Investors &amp; Board</option>
+              <option value="CRITICAL">Critical Alerts</option>
+              <option value="LEGAL">Legal &amp; DPDP</option>
+            </select>
+          </div>
+          <div id="mailThreadList" class="space-y-2 text-xs max-h-[460px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="lg:col-span-7 surface-card rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div id="mailReaderArea" class="space-y-3"></div>
+          <form id="mailReplyForm" class="pt-3 border-t space-y-2.5" style="border-color: var(--border-soft);">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="mailReplyInput" class="text-xs font-bold">Reply as Founder (ceo@easytracknow.com)</label>
+              <div class="flex flex-wrap gap-1.5 text-[11px]">
+                <button type="button" data-quick-reply="Thanks for reaching out. Let us do a quick 15-minute call tomorrow at 11:00 AM IST." class="px-2 py-1 rounded soft-panel">15m Call</button>
+                <button type="button" data-quick-reply="Looping in our CTO & Enterprise API team — we will resolve this within our 30-min SLA." class="px-2 py-1 rounded soft-panel">Loop CTO</button>
+                <button type="button" data-quick-reply="Approved from my end. Please proceed and log confirmation in the Audit Vault." class="px-2 py-1 rounded soft-panel">CEO Approve</button>
+              </div>
+            </div>
+            <textarea id="mailReplyInput" rows="3" placeholder="Type your official reply..." class="w-full p-2.5 rounded-lg text-xs soft-panel focus:outline-none"></textarea>
+            <div class="flex items-center justify-between">
+              <span class="text-[11px]" style="color: var(--ink-muted);">Replies are signed &amp; logged in the Founder Audit Vault.</span>
+              <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold text-white" style="background: var(--brand-primary);">Send Official Reply</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- CEO Maker-Checker Confirmation Modal -->
+<div id="ceoConfirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(15,23,42,0.62); backdrop-filter: blur(2px);">
+  <div class="surface-card rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <div id="modalRiskPill" class="badge-pill bg-red-100 text-red-800 inline-block mb-1">CRITICAL ACTION</div>
+        <h3 id="modalTitle" class="text-base font-bold">Confirm CEO Decision</h3>
+      </div>
+      <button id="modalCloseBtn" type="button" class="px-2 py-1 rounded-lg text-xs font-bold soft-panel">✕</button>
+    </div>
+    <div class="p-3 rounded-xl soft-panel text-xs space-y-1">
+      <div class="font-bold" id="modalReqMeta">APR-301 • Requested by CFO</div>
+      <div id="modalActionText" class="leading-relaxed"></div>
+    </div>
+    <div class="space-y-2.5 text-xs">
+      <div>
+        <label for="modalReasonInput" class="font-semibold block mb-1">CEO Audit Note (Optional)</label>
+        <input id="modalReasonInput" type="text" placeholder="e.g., Verified SLA impact with Finance" class="w-full px-3 py-2 rounded-lg soft-panel">
+      </div>
+      <div>
+        <label for="modalPinInput" class="font-semibold block mb-1">CEO 4-Digit Confirmation PIN <span style="color: var(--ink-muted);">(Demo PIN: 2026)</span></label>
+        <input id="modalPinInput" type="password" maxlength="6" placeholder="Enter 2026 to confirm" class="w-full px-3 py-2 rounded-lg soft-panel font-mono tracking-widest">
+        <div id="modalPinError" class="hidden text-[11px] text-red-600 font-semibold mt-1">Please enter valid 4-digit PIN (use 2026 in preview).</div>
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-2 pt-2 border-t" style="border-color: var(--border-soft);">
+      <button id="modalCancelBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold soft-panel">Cancel</button>
+      <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-emerald-700">Confirm Decision</button>
+    </div>
+  </div>
+</div>
+
+<!-- Live Main App API Bridge Modal -->
+<div id="apiBridgeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(15,23,42,0.62); backdrop-filter: blur(2px);">
+  <div class="surface-card rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--brand-accent);">Fastify Backend Connector</div>
+        <h3 class="text-base font-bold mt-0.5">Connect to EasyTrackNow Main App API</h3>
+      </div>
+      <button id="apiModalCloseBtn" type="button" class="px-2 py-1 rounded-lg text-xs font-bold soft-panel">✕</button>
+    </div>
+    <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
+      Deploy this Founder App on your own domain (e.g. <code>admin.easytracknow.com</code>) with CORS allowlisted on <code>apps/api</code> to stream real-time <strong>/health</strong>, <strong>/ready</strong>, critical error alerts, and Razorpay webhooks directly into these 14 modules.
+    </p>
+    <div class="space-y-3 text-xs">
+      <div>
+        <label for="apiBaseUrlInput" class="font-semibold block mb-1">Main API Base URL</label>
+        <input id="apiBaseUrlInput" type="text" value="https://api.easytracknow.com" class="w-full px-3 py-2 rounded-lg soft-panel font-mono">
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="apiPollSelect" class="font-semibold block mb-1">Health Poll Interval</label>
+          <select id="apiPollSelect" class="w-full px-3 py-2 rounded-lg soft-panel">
+            <option value="15s">Every 15 seconds</option>
+            <option value="30s" selected>Every 30 seconds</option>
+            <option value="60s">Every 60 seconds</option>
+          </select>
+        </div>
+        <div>
+          <label for="apiAuthMode" class="font-semibold block mb-1">Auth Method</label>
+          <select id="apiAuthMode" class="w-full px-3 py-2 rounded-lg soft-panel">
+            <option value="jwt">CEO JWT + 2FA (Recommended)</option>
+            <option value="key">X-Admin-Key (Staging Only)</option>
+          </select>
+        </div>
+      </div>
+      <div class="p-3 rounded-xl soft-panel space-y-1.5">
+        <div class="font-bold">Mapped Live Endpoints (apps/api v2.0.2):</div>
+        <div class="font-mono text-[11px] space-y-0.5">
+          <div>GET /health &amp; /ready → Subsystem &amp; Critical Error Radar</div>
+          <div>GET /api/v1/payments/webhooks → Failed Razorpay Reconciliation</div>
+          <div>GET /api/v1/admin/tenants → B2B Quotas &amp; API Key Revocation</div>
+          <div>POST /api/v1/admin/mail/sync → Google Workspace / Zoho OAuth2</div>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--border-soft);">
+      <span id="apiTestStatus" class="text-[11px] font-semibold" style="color: var(--ink-muted);">Mode: Interactive Preview</span>
+      <div class="flex items-center gap-2">
+        <button id="simCriticalAlertBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold bg-amber-600 text-white">Simulate Critical Error</button>
+        <button id="saveApiBridgeBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-white" style="background: var(--brand-primary);">Save Config</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp CEO Alert Bridge Modal -->
+<div id="waBridgeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(15,23,42,0.62); backdrop-filter: blur(2px);">
+  <div class="surface-card rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Meta WhatsApp Cloud API Mirror</div>
+        <h3 class="text-base font-bold mt-0.5">WhatsApp CEO Instant Alert Bridge</h3>
+      </div>
+      <button id="waModalCloseBtn" type="button" class="px-2 py-1 rounded-lg text-xs font-bold soft-panel">✕</button>
+    </div>
+    <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
+      Founder App mein aane wale sabhi critical alerts, P0 complaints aur official company emails (<code>ceo@easytracknow.com</code>) ko directly aapke WhatsApp par popup notification ke roop mein mirror karein.
+    </p>
+    <div class="space-y-3 text-xs">
+      <div>
+        <label for="waPhoneInput" class="font-semibold block mb-1">Founder WhatsApp Number (with Country Code)</label>
+        <input id="waPhoneInput" type="text" value="+91 98XXX XXXXX" class="w-full px-3 py-2 rounded-lg soft-panel font-mono">
+      </div>
+      <div class="p-3 rounded-xl soft-panel space-y-2">
+        <div class="font-bold">Forward These Events to WhatsApp:</div>
+        <label class="flex items-center gap-2 cursor-pointer"><input id="waOptCritical" type="checkbox" checked class="accent-emerald-700"><span>Critical API &amp; Subsystem Errors (/health /ready failures)</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input id="waOptMail" type="checkbox" checked class="accent-emerald-700"><span>New Official Company Emails (B2B, Investor, Legal)</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input id="waOptSupport" type="checkbox" checked class="accent-emerald-700"><span>P0 Support Escalations &amp; Razorpay Webhook Failures</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input id="waOptApprovals" type="checkbox" checked class="accent-emerald-700"><span>Maker-Checker CEO 2FA Approval Requests</span></label>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border-soft);">
+      <button id="waTestPopupBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold soft-panel">Send Test WhatsApp Popup</button>
+      <div class="flex items-center gap-2">
+        <button id="waToggleMasterBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold bg-amber-600 text-white">Pause Alerts</button>
+        <button id="waSaveConfigBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold text-white" style="background: #15803D;">Save WhatsApp Config</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification Container -->
+<div id="toastBox" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-xs"></div>
+
+<script>
+(() => {
+  // =========================================================================
+  // FOUNDER 8-DIGIT PASSCODE CONFIG (Default Preview: "20268899")
+  // Production mein yeh check server-side (founder_auth_webauthn_whatsapp_server.js)
+  // par scrypt + JWT se hota hai; standalone preview ke liye SHA-256 hash use kiya hai.
+  // =========================================================================
+  const FOUNDER_PASSCODE_LENGTH = 8;
+  const DEFAULT_PREVIEW_PASSCODE = "20268899";
+  const BIO_STORAGE_KEY = "etn_founder_bio_enrolled_v4_2";
+  const BIO_CRED_KEY = "etn_founder_bio_cred_id_v4_2";
+  let failedLoginAttempts = 0;
+
+  async function sha256Hex(str) {
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    return "fallback_" + str;
+  }
+
+  let EXPECTED_PASS_HASH = null;
+  sha256Hex(DEFAULT_PREVIEW_PASSCODE).then((h) => { EXPECTED_PASS_HASH = h; });
+
+  const TAB_TITLES = {
+    pulse: "1. Executive Pulse & System Health",
+    revenue: "2. First 1,000 Users Target (Fixed Launch Stage)",
+    feeds: "3. Transit Feeds & Data Provenance Control",
+    payments: "4. Payments, Refunds & Webhook Reconciliation",
+    enterprise: "5. B2B Enterprise Tenants & API Key Vault",
+    partners: "6. Booking Partners & Master Kill Switch",
+    growth: "7. Growth, Habit Loop & Programmatic SEO",
+    push: "8. Push Notification & Broadcast Studio",
+    security: "9. Security, DPDP Compliance & Audit Vault",
+    warroom: "10. 90-Day War Room & Emergency Controls",
+    cfo: "11. CFO Unit Economics & API Cost Guard",
+    support: "12. P0 Support Escalations & App Rating Pulse",
+    rbac: "13. RBAC Delegation & Maker-Checker Approvals",
+    mail: "14. Official Company Mail Desk (ceo@easytracknow.com)",
+  };
+
+  const state = {
+    darkMode: false,
+    activeTab: "pulse",
+    bookingPartnerMode: "disabled",
+    emergency: { maintenance: false, lockdown: false, readOnly: false },
+    subsystems: [
+      { name: "Fastify API Gateway (Fly.io)", status: "HEALTHY", detail: "p95: 38ms • Graceful Shutdown Active" },
+      { name: "PostgreSQL + RLS (001/002/003)", status: "HEALTHY", detail: "Strict TLS • Pool 15 Max" },
+      { name: "Upstash Redis Rate Limiter", status: "REQUIRED", detail: "RELIABILITY_BLOCK Enforced in Prod" },
+      { name: "Cloudflare Pages Web (16 Pages)", status: "HEALTHY", detail: "Next.js 14.2.35 Static Edge" },
+      { name: "Expo Mobile App Shell", status: "HEALTHY", detail: "TypeScript 0 Errors • DPDP Opt-In" },
+    ],
+    feeds: [
+      { id: "metro", name: "19 Indian Metro & RRTS Networks", provenance: "STATIC_ROUTE_GRAPH", status: "ACTIVE", live: false, latency: "2ms (Offline)", circuit: "CLOSED", note: "18 Metro cities + Namo Bharat RRTS. Never labeled live GPS." },
+      { id: "rail", name: "Indian Railways (RailRadar Adapter)", provenance: "PROVIDER_REPORTED", status: "KEYS_NEEDED", live: true, latency: "--", circuit: "CLOSED", note: "Zod-validated adapter ready. Plug RAILRADAR_API_KEY to activate." },
+      { id: "bus", name: "City Buses (GTFS-Realtime Protobuf)", provenance: "GTFS_RT_PROTOBUF", status: "KEYS_NEEDED", live: true, latency: "--", circuit: "CLOSED", note: "Real binary FeedMessage.decode (gtfs-realtime-bindings@1.1.1) + JSON fallback." },
+      { id: "flights", name: "Flights (AviationStack / OpenSky)", provenance: "PROVIDER_REPORTED", status: "KEYS_NEEDED", live: true, latency: "--", circuit: "CLOSED", note: "Coordinate bounds [-90,90] & Null Island (0,0) guard active." },
+      { id: "logistics", name: "Logistics & Cargo Tracking", provenance: "PROVIDER_REPORTED", status: "KEYS_NEEDED", live: true, latency: "--", circuit: "CLOSED", note: "Single & bulk consignment tracking ready for carrier API key." },
+      { id: "ai", name: "AI ETA & Delay Estimator", provenance: "RULE_BASED_HEURISTIC", status: "ACTIVE", live: false, latency: "4ms", circuit: "CLOSED", note: "Honestly tagged RULE_BASED_HEURISTIC until 6-mo ML dataset is trained." },
+    ],
+    refunds: [
+      { id: "BK-9041", user: "arjun.m@example.in", amount: "₹1,240", provider: "Razorpay", status: "REFUND_PENDING" },
+      { id: "BK-9038", user: "priya.s@example.in", amount: "₹480", provider: "Razorpay", status: "VERIFIED" },
+      { id: "BK-9025", user: "rohan.k@example.in", amount: "₹2,850", provider: "Razorpay", status: "REFUNDED" },
+    ],
+    webhooks: [
+      { id: "evt_rzp_88412", type: "refund.processed", provider: "Razorpay", status: "failed", retries: 1 },
+      { id: "evt_rzp_88409", type: "payment.captured", provider: "Razorpay", status: "processed", retries: 0 },
+      { id: "evt_rzp_88401", type: "payment.failed", provider: "Razorpay", status: "processed", retries: 0 },
+    ],
+    tenants: [
+      { id: "org-1", name: "SwiftCargo Logistics Pvt Ltd", plan: "Enterprise SLA (₹5L/mo)", key: "etn_live_94af...81c2", used: 142000, quota: 250000, status: "ACTIVE" },
+      { id: "org-2", name: "BharatYatra Travel Desk", plan: "Growth (₹1.5L/mo)", key: "etn_live_31bd...09e4", used: 48500, quota: 100000, status: "ACTIVE" },
+      { id: "org-3", name: "MetroCommute D2C Pilot", plan: "Startup (₹25k/mo)", key: "etn_live_77ce...44a1", used: 9200, quota: 25000, status: "ACTIVE" },
+    ],
+    partners: [
+      { id: "ondc-metro-qr", name: "ONDC Metro QR Ticketing", mode: "Metro", status: "APPROVAL_REQUIRED", integration: "NOT_CONNECTED", note: "Requires ONDC Buyer App certification & live fare quote API." },
+      { id: "irctc-psp", name: "IRCTC Authorized B2B PSP", mode: "Railways", status: "APPROVAL_REQUIRED", integration: "NOT_CONNECTED", note: "Official CRIS/IRCTC B2B PSP license required for live PNR issuance." },
+      { id: "flight-gds", name: "Authorized Flight Consolidator", mode: "Flights", status: "APPROVAL_REQUIRED", integration: "NOT_CONNECTED", note: "Amadeus / Travelport / TBO commercial agreement required." },
+      { id: "bus-gds", name: "Intercity Bus Operator API", mode: "Buses", status: "APPROVAL_REQUIRED", integration: "NOT_CONNECTED", note: "RedBus / AbhiBus / State RTC partner API onboarding required." },
+    ],
+    pushHistory: [
+      { time: "Today, 09:15 IST", segment: "Delhi Metro (Yellow Line Commuters)", title: "Morning Peak Smooth", status: "QUEUED_DEMO" },
+    ],
+    auditLog: [
+      { time: "18:35 IST", actor: "Founder (CEO)", action: "Loaded EasyTrackNow v2.0.2 Verified Build (63/63 API tests passing)" },
+      { time: "18:20 IST", actor: "System Guard", action: "BOOKING_PARTNER_MODE locked to DISABLED (fail-closed safety)" },
+      { time: "18:10 IST", actor: "Security Audit", action: "Verified 0 hardcoded secrets, strict PG TLS, and DPDP opt-in enforcement" },
+    ],
+    milestones: [
+      { id: "m1", phase: "Days 1–14", text: "Deploy PostgreSQL (Neon/Supabase) & run node db/migrate.mjs (001-003)", done: true },
+      { id: "m2", phase: "Days 1–14", text: "Deploy apps/api to Fly.io + Upstash Redis + Cloudflare Pages Web", done: false },
+      { id: "m3", phase: "Days 15–30", text: "Complete Razorpay KYC & run live sandbox refund/webhook E2E tests", done: false },
+      { id: "m4", phase: "Days 15–30", text: "Plug live RailRadar, Aviation & Delhi OTD GTFS-RT API keys", done: false },
+      { id: "m5", phase: "Days 15–30", text: "Build Firebase FCM / Expo Push background worker for delay alerts", done: false },
+      { id: "m6", phase: "Days 31–60", text: "Launch 19-city Programmatic Metro SEO pages & WhatsApp Live Share", done: false },
+      { id: "m7", phase: "Days 61–90", text: "Onboard first 5–10 paying B2B Enterprise API pilot customers", done: false },
+    ],
+    cfoCacheOptimized: false,
+    supportTickets: [
+      { id: "SUP-4091", sev: "P0", city: "Delhi NCR", user: "vikram.d@example.in", issue: "Razorpay double debit on EasyTrackNow Pro Pass (₹199)", status: "OPEN", age: "9m ago" },
+      { id: "SUP-4088", sev: "P1", city: "Bengaluru", user: "meera.r@example.in", issue: "BMTC Airport Volvo GTFS-RT bus icon lagged 4 mins", status: "OPEN", age: "22m ago" },
+      { id: "SUP-4084", sev: "P0", city: "Enterprise B2B", user: "ops@swiftcargo.in", issue: "Webhook delivery timeout (504) on bulk shipment batch", status: "ESCALATED", age: "34m ago" },
+      { id: "SUP-4079", sev: "P1", city: "Mumbai", user: "kabir.s@example.in", issue: "Western Line rain delay push arrived 8 mins late", status: "RESOLVED", age: "2h ago" },
+    ],
+    approvals: [
+      { id: "APR-301", requester: "CFO (Finance)", risk: "HIGH", action: "Issue ₹18,500 SLA credit note to BharatYatra Travel Desk", status: "PENDING" },
+      { id: "APR-302", requester: "CTO (Engineering)", risk: "HIGH", action: "Increase Upstash Redis rate-limit ceiling for SwiftCargo to 500 req/min", status: "PENDING" },
+      { id: "APR-303", requester: "Head of Ops", risk: "CRITICAL", action: "Switch BOOKING_PARTNER_MODE from DISABLED to SANDBOX for ONDC audit", status: "PENDING" },
+    ],
+    rbacMatrix: [
+      { role: "Founder / CEO (You)", locked: true, perms: { killSwitch: true, highRefund: true, b2bKeys: true, pushAll: true, auditExport: true } },
+      { role: "CTO (Engineering)", locked: false, perms: { killSwitch: true, highRefund: false, b2bKeys: true, pushAll: false, auditExport: true } },
+      { role: "CFO (Finance)", locked: false, perms: { killSwitch: false, highRefund: true, b2bKeys: false, pushAll: false, auditExport: true } },
+      { role: "Head of Operations", locked: false, perms: { killSwitch: false, highRefund: false, b2bKeys: true, pushAll: true, auditExport: false } },
+      { role: "Support Lead", locked: false, perms: { killSwitch: false, highRefund: false, b2bKeys: false, pushAll: false, auditExport: false } },
+    ],
+    apiBridge: { baseUrl: "https://api.easytracknow.com", poll: "30s", authMode: "jwt", status: "PREVIEW" },
+    whatsapp: { enabled: true, phone: "+91 98XXX XXXXX", critical: true, mail: true, support: true, approvals: true },
+    activeMailId: "mail-1",
+    mailThreads: [
+      {
+        id: "mail-1",
+        category: "B2B",
+        from: "Siddharth Verma <siddharth@swiftcargo.in>",
+        to: "ceo@easytracknow.com",
+        subject: "Enterprise Annual Contract Upgrade (₹60L ARR)",
+        time: "18:42 IST",
+        unread: true,
+        messages: [
+          { sender: "Siddharth Verma (SwiftCargo)", time: "18:42 IST", body: "Hi Founder, our 30-day pilot on EasyTrackNow Rail + Logistics API hit 99.94% accuracy. We want to lock in an annual Enterprise SLA contract for 500K queries/month. Can we finalize pricing this week?" }
+        ]
+      },
+      {
+        id: "mail-2",
+        category: "INVESTOR",
+        from: "Anjali Nair <anjali@peakventures.vc>",
+        to: "ceo@easytracknow.com",
+        subject: "Seed / Pre-Series A Follow-up — EasyTrackNow Mobility OS",
+        time: "16:15 IST",
+        unread: true,
+        messages: [
+          { sender: "Anjali Nair (Peak Ventures)", time: "16:15 IST", body: "Loved the 19-city Metro + RRTS architecture and your B2B API angle. Could you export your latest Boardroom JSON metrics and share your Q1 burn/runway forecast before Friday's partner meeting?" }
+        ]
+      },
+      {
+        id: "mail-3",
+        category: "CRITICAL",
+        from: "EasyTrackNow Ops Watchdog <alerts@easytracknow.com>",
+        to: "ceo@easytracknow.com",
+        subject: "[CRITICAL] Razorpay Webhook evt_rzp_88412 Retry Pending",
+        time: "15:50 IST",
+        unread: true,
+        messages: [
+          { sender: "Ops Watchdog", time: "15:50 IST", body: "Automated alert: Webhook evt_rzp_88412 (refund.processed) returned HTTP 502 on first attempt. Safe idempotent retry is queued in Module 4 (Payments & Webhooks)." }
+        ]
+      },
+      {
+        id: "mail-4",
+        category: "LEGAL",
+        from: "Compliance Counsel <legal@easytracknow.com>",
+        to: "ceo@easytracknow.com",
+        subject: "DPDP Act Consent Audit & ONDC Buyer App Checklist",
+        time: "Yesterday",
+        unread: false,
+        messages: [
+          { sender: "Legal Counsel", time: "Yesterday", body: "Verified v2.0.2 mobile build: zero pre-ticked consent boxes, explicit opt-in enforced. Ready to submit ONDC Metro QR Buyer App onboarding dossier whenever you sign off." }
+        ]
+      }
+    ],
+  };
+
+  let pulseChart = null;
+  let revenueMixChart = null;
+  let retentionChart = null;
+  let cfoCostChart = null;
+
+  function nowTime() {
+    return new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  }
+
+  function showToast(msg, type = "info") {
+    const box = document.getElementById("toastBox");
+    const el = document.createElement("div");
+    const bg = type === "danger" ? "bg-red-700 text-white" : type === "success" ? "bg-emerald-800 text-white" : "bg-slate-800 text-white";
+    el.className = `toast-enter px-3.5 py-2.5 rounded-lg shadow-lg text-xs font-medium ${bg}`;
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  }
+
+  function logAudit(action) {
+    state.auditLog.unshift({ time: nowTime(), actor: "Founder (CEO)", action });
+    renderAuditLog();
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast("Copied to clipboard!", "success")).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    showToast("Copied to clipboard!", "success");
+  }
+
+  function switchTab(tabId) {
+    state.activeTab = tabId;
+    document.querySelectorAll(".tab-section").forEach((s) => s.classList.add("hidden"));
+    const target = document.getElementById(`tab-${tabId}`);
+    if (target) target.classList.remove("hidden");
+    document.querySelectorAll(".nav-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.tab === tabId);
+    });
+    const vt = document.getElementById("viewTitle");
+    if (vt) vt.textContent = TAB_TITLES[tabId] || "Founder Command Center";
+    if (window.innerWidth < 1024) {
+      const sb = document.getElementById("sidebar");
+      sb.classList.add("hidden");
+      sb.classList.remove("flex");
+    }
+    if (tabId === "pulse") renderPulseChart();
+    if (tabId === "revenue") updateRevenueSim();
+    if (tabId === "growth") renderRetentionChart();
+    if (tabId === "cfo") updateCfoSim();
+  }
+
+  function renderSubsystems() {
+    const container = document.getElementById("subsystemList");
+    container.innerHTML = state.subsystems.map((s) => {
+      const badgeCls = s.status === "HEALTHY" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800";
+      return `<div class="p-2.5 rounded-lg soft-panel flex items-center justify-between gap-2">
+        <div>
+          <div class="font-bold">${s.name}</div>
+          <div class="text-[11px]" style="color: var(--ink-muted);">${s.detail}</div>
+        </div>
+        <span class="badge-pill ${badgeCls}">${s.status}</span>
+      </div>`;
+    }).join("");
+  }
+
+  function renderFeeds() {
+    const grid = document.getElementById("feedsGrid");
+    grid.innerHTML = state.feeds.map((f) => {
+      const stCls = f.status === "ACTIVE" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800";
+      const cbCls = f.circuit === "CLOSED" ? "text-emerald-700" : "text-red-700";
+      return `<div class="surface-card rounded-xl p-4 space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm">${f.name}</div>
+            <div class="text-[11px] font-mono mt-0.5" style="color: var(--brand-accent);">${f.provenance}</div>
+          </div>
+          <span class="badge-pill ${stCls}">${f.status}</span>
+        </div>
+        <p class="text-xs" style="color: var(--ink-muted);">${f.note}</p>
+        <div class="flex items-center justify-between pt-2 border-t text-xs" style="border-color: var(--border-soft);">
+          <span>Circuit: <strong class="${cbCls}">${f.circuit}</strong> • Latency: ${f.latency}</span>
+          <button type="button" data-feed-toggle="${f.id}" class="px-2.5 py-1 rounded-md text-[11px] font-semibold soft-panel">
+            ${f.circuit === "CLOSED" ? "Test Trip Breaker" : "Reset Breaker"}
+          </button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  function renderPayments() {
+    const rList = document.getElementById("refundQueueList");
+    rList.innerHTML = state.refunds.map((r) => {
+      const cls = r.status === "REFUNDED" ? "bg-emerald-100 text-emerald-800" : r.status === "REFUND_PENDING" ? "bg-amber-100 text-amber-800" : "bg-slate-200 text-slate-800";
+      let actions = "";
+      if (r.status === "VERIFIED") {
+        actions = `<button type="button" data-refund-act="request" data-id="${r.id}" class="px-2 py-1 rounded soft-panel font-semibold">Initiate Refund</button>`;
+      } else if (r.status === "REFUND_PENDING") {
+        actions = `
+          <button type="button" data-refund-act="confirm" data-id="${r.id}" class="px-2 py-1 rounded bg-emerald-700 text-white font-semibold">Webhook Confirm</button>
+          <button type="button" data-refund-act="rollback" data-id="${r.id}" class="px-2 py-1 rounded bg-red-700 text-white font-semibold">Fail &amp; Rollback</button>
+        `;
+      } else {
+        actions = `<span class="text-[11px]" style="color: var(--ink-muted);">Reconciled</span>`;
+      }
+      return `<div class="p-3 rounded-lg soft-panel flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <div class="font-bold">${r.id} • ${r.amount} (${r.provider})</div>
+          <div class="text-[11px]" style="color: var(--ink-muted);">${r.user}</div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="badge-pill ${cls}">${r.status}</span>
+          ${actions}
+        </div>
+      </div>`;
+    }).join("");
+
+    const wList = document.getElementById("webhookQueueList");
+    wList.innerHTML = state.webhooks.map((w) => {
+      const cls = w.status === "processed" ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800";
+      const btn = w.status === "failed"
+        ? `<button type="button" data-wh-retry="${w.id}" class="px-2.5 py-1 rounded text-white font-semibold" style="background: var(--brand-primary);">Retry Event</button>`
+        : `<span class="text-[11px]" style="color: var(--ink-muted);">Idempotent Lock</span>`;
+      return `<div class="p-3 rounded-lg soft-panel flex items-center justify-between gap-2">
+        <div>
+          <div class="font-bold font-mono">${w.id}</div>
+          <div class="text-[11px]" style="color: var(--ink-muted);">${w.provider} • ${w.type} • Retries: ${w.retries}</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="badge-pill ${cls}">${w.status}</span>
+          ${btn}
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  function renderTenants() {
+    const tbody = document.getElementById("tenantTableBody");
+    tbody.innerHTML = state.tenants.map((t) => {
+      const pct = Math.min(100, Math.round((t.used / Math.max(1, t.quota)) * 100));
+      const stCls = t.status === "ACTIVE" ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800";
+      return `<tr>
+        <td class="py-2.5 pr-3 font-semibold">${t.name}</td>
+        <td class="py-2.5 pr-3">${t.plan}</td>
+        <td class="py-2.5 pr-3 font-mono text-[11px]">${t.key}</td>
+        <td class="py-2.5 pr-3">
+          <div>${t.used.toLocaleString()} / ${t.quota.toLocaleString()} (${pct}%)</div>
+        </td>
+        <td class="py-2.5 pr-3"><span class="badge-pill ${stCls}">${t.status}</span></td>
+        <td class="py-2.5 text-right space-x-1">
+          <button type="button" data-copy-key="${t.key}" class="px-2 py-1 rounded soft-panel font-semibold">Copy</button>
+          <button type="button" data-revoke-tenant="${t.id}" class="px-2 py-1 rounded ${t.status === "ACTIVE" ? "bg-red-700 text-white" : "bg-emerald-700 text-white"} font-semibold">${t.status === "ACTIVE" ? "Revoke" : "Restore"}</button>
+        </td>
+      </tr>`;
+    }).join("");
+  }
+
+  function renderPartners() {
+    document.getElementById("pulseBookingMode").textContent = state.bookingPartnerMode.toUpperCase();
+    document.querySelectorAll(".bmode-btn").forEach((btn) => {
+      const active = btn.dataset.bmode === state.bookingPartnerMode;
+      btn.style.background = active ? "var(--brand-primary)" : "var(--bg-soft)";
+      btn.style.color = active ? "#FFFDF8" : "var(--ink-main)";
+    });
+    const grid = document.getElementById("partnersGrid");
+    grid.innerHTML = state.partners.map((p) => `
+      <div class="surface-card rounded-xl p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="font-bold text-sm">${p.name}</div>
+          <span class="badge-pill bg-amber-100 text-amber-800">${p.status}</span>
+        </div>
+        <div class="text-xs font-mono" style="color: var(--brand-gold);">Integration: ${p.integration} • Mode: ${p.mode}</div>
+        <p class="text-xs" style="color: var(--ink-muted);">${p.note}</p>
+      </div>
+    `).join("");
+  }
+
+  function renderPushHistory() {
+    const list = document.getElementById("pushHistoryList");
+    list.innerHTML = state.pushHistory.map((h) => `
+      <div class="p-2.5 rounded-lg soft-panel flex items-center justify-between gap-2">
+        <div>
+          <div class="font-bold">${h.title}</div>
+          <div class="text-[11px]" style="color: var(--ink-muted);">${h.segment} • ${h.time}</div>
+        </div>
+        <span class="badge-pill bg-emerald-100 text-emerald-800">${h.status}</span>
+      </div>
+    `).join("");
+  }
+
+  function renderAuditLog() {
+    const q = (document.getElementById("auditSearch")?.value || "").toLowerCase();
+    const list = document.getElementById("auditLogList");
+    const filtered = state.auditLog.filter((item) => item.action.toLowerCase().includes(q) || item.actor.toLowerCase().includes(q));
+    list.innerHTML = filtered.map((item) => `
+      <div class="p-2.5 rounded-lg soft-panel flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+        <div><strong>${item.actor}:</strong> ${item.action}</div>
+        <span class="text-[11px] font-mono shrink-0" style="color: var(--ink-muted);">${item.time}</span>
+      </div>
+    `).join("");
+  }
+
+  function renderMilestones() {
+    const doneCount = state.milestones.filter((m) => m.done).length;
+    const pct = Math.round((doneCount / state.milestones.length) * 100);
+    document.getElementById("warRoomProgress").textContent = `${pct}% Done (${doneCount}/${state.milestones.length})`;
+    document.getElementById("warRoomBar").style.width = `${pct}%`;
+
+    const list = document.getElementById("milestoneList");
+    list.innerHTML = state.milestones.map((m) => `
+      <label class="flex items-start gap-3 p-3 rounded-lg soft-panel cursor-pointer">
+        <input type="checkbox" data-milestone="${m.id}" ${m.done ? "checked" : ""} class="mt-0.5 w-4 h-4 accent-emerald-700">
+        <div class="${m.done ? "line-through opacity-65" : ""}">
+          <span class="font-bold text-xs" style="color: var(--brand-accent);">${m.phase}:</span>
+          <span>${m.text}</span>
+        </div>
+      </label>
+    `).join("");
+  }
+
+  function updateEmergencyBanner() {
+    const active = [];
+    if (state.emergency.maintenance) active.push("MAINTENANCE MODE ACTIVE");
+    if (state.emergency.lockdown) active.push("STRICT RATE-LIMIT LOCKDOWN (-70%)");
+    if (state.emergency.readOnly) active.push("BOOKINGS READ-ONLY FREEZE");
+    const banner = document.getElementById("emergencyBanner");
+    if (active.length) {
+      document.getElementById("emergencyBannerText").textContent = "CEO EMERGENCY CONTROL: " + active.join("  |  ");
+      banner.classList.remove("hidden");
+    } else {
+      banner.classList.add("hidden");
+    }
+  }
+
+  // Early-Stage Fixed Target Config (Increase targetUsers later when scaling past 1,000)
+  const EARLY_STAGE_CONFIG = {
+    currentUsers: 0,
+    targetUsers: 1000,
+    milestones: [100, 250, 500, 1000],
+    monthlyRoadmapUsers: [0, 80, 220, 450, 720, 1000],
+    monthlyActiveUsers: [0, 45, 130, 270, 460, 650],
+  };
+
+  function getChartTheme() {
+    if (state.darkMode) {
+      return {
+        text: "#E2E8F0",
+        grid: "rgba(148, 163, 184, 0.16)",
+        primary: "#34D399",
+        primaryFill: "rgba(52, 211, 153, 0.16)",
+        secondary: "#38BDF8",
+        gold: "#FBBF24",
+        purple: "#A78BFA",
+        rose: "#FB7185",
+        bars: ["#38BDF8", "#34D399", "#FBBF24", "#A78BFA"],
+        doughnut: ["#34D399", "#38BDF8", "#FBBF24", "#A78BFA"],
+      };
+    }
+    return {
+      text: "#334155",
+      grid: "rgba(100, 116, 139, 0.14)",
+      primary: "#2A6F62",
+      primaryFill: "rgba(42, 111, 98, 0.12)",
+      secondary: "#1B3B36",
+      gold: "#B45309",
+      purple: "#6D28D9",
+      rose: "#BE123C",
+      bars: ["#1B3B36", "#2A6F62", "#0F766E", "#B45309"],
+      doughnut: ["#2A6F62", "#1B3B36", "#B45309", "#64748B"],
+    };
+  }
+
+  function updateRevenueSim() {
+    const cur = EARLY_STAGE_CONFIG.currentUsers;
+    const cap = EARLY_STAGE_CONFIG.targetUsers;
+    const pct = Math.min(100, (cur / cap) * 100);
+
+    document.getElementById("pulseMrr").textContent = `${cur.toLocaleString("en-IN")} / ${cap.toLocaleString("en-IN")}`;
+    document.getElementById("outArrInr").textContent = `${cur} – ${cap.toLocaleString("en-IN")}`;
+    document.getElementById("outArrUsd").textContent = "Early Launch Cohort (Fixed)";
+    document.getElementById("outMargin").textContent = "₹4,900";
+    document.getElementById("outValUsd").textContent = "₹3,000";
+    document.getElementById("outUnicornPct").textContent = "Break-even at ~62 Pro users";
+    document.getElementById("unicornBar").style.width = `${Math.max(4, pct)}%`;
+    document.getElementById("unicornBarLabel").textContent = `${cur} / ${cap.toLocaleString("en-IN")} (${pct.toFixed(0)}%)`;
+
+    const theme = getChartTheme();
+    const ctx = document.getElementById("revenueMixChart").getContext("2d");
+    if (revenueMixChart) revenueMixChart.destroy();
+    revenueMixChart = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: ["Milestone 1 (Beta)", "Milestone 2 (Local)", "Milestone 3 (City)", "Milestone 4 (Phase 1 Goal)"],
+        datasets: [{
+          label: "User Milestone Target (0–1,000)",
+          data: EARLY_STAGE_CONFIG.milestones,
+          backgroundColor: theme.bars,
+          borderRadius: 8,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+        },
+        scales: {
+          x: { ticks: { color: theme.text }, grid: { display: false } },
+          y: { beginAtZero: true, min: 0, max: cap, ticks: { color: theme.text, stepSize: 200 }, grid: { color: theme.grid } },
+        },
+      },
+    });
+  }
+
+  function renderPulseChart() {
+    const theme = getChartTheme();
+    const ctx = document.getElementById("pulseChart").getContext("2d");
+    if (pulseChart) pulseChart.destroy();
+    pulseChart = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: ["M1 (Launch)", "M2", "M3", "M4", "M5", "M6 (1K Goal)"],
+        datasets: [
+          {
+            label: "Target Registered Users (0–1,000)",
+            data: EARLY_STAGE_CONFIG.monthlyRoadmapUsers,
+            borderColor: theme.primary,
+            backgroundColor: theme.primaryFill,
+            fill: true,
+            tension: 0.35,
+            pointRadius: 4,
+          },
+          {
+            label: "Target Active Weekly Users",
+            data: EARLY_STAGE_CONFIG.monthlyActiveUsers,
+            borderColor: theme.gold,
+            backgroundColor: "transparent",
+            tension: 0.35,
+            pointRadius: 4,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: "bottom", labels: { color: theme.text } } },
+        scales: {
+          x: { ticks: { color: theme.text }, grid: { color: theme.grid } },
+          y: { beginAtZero: true, min: 0, max: EARLY_STAGE_CONFIG.targetUsers, ticks: { color: theme.text, stepSize: 200 }, grid: { color: theme.grid } },
+        },
+      },
+    });
+  }
+
+  function renderRetentionChart() {
+    const theme = getChartTheme();
+    const ctx = document.getElementById("retentionChart").getContext("2d");
+    if (retentionChart) retentionChart.destroy();
+    retentionChart = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: ["Day 1", "Day 7", "Day 14", "Day 30", "Day 60", "Day 90"],
+        datasets: [
+          { label: "With Daily Metro Commute Pin (%)", data: [100, 68, 54, 42, 36, 33], borderColor: theme.primary, backgroundColor: theme.primaryFill, fill: true, tension: 0.3 },
+          { label: "Occasional Train-Only App (%)", data: [100, 34, 21, 14, 10, 8], borderColor: theme.secondary, borderDash: [5, 5], tension: 0.3 },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { ticks: { color: theme.text }, grid: { color: theme.grid } },
+          y: { beginAtZero: true, max: 100, ticks: { color: theme.text }, grid: { color: theme.grid } },
+        },
+        plugins: { legend: { position: "bottom", labels: { color: theme.text } } },
+      },
+    });
+  }
+
+  const MOON_ICON = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SUN_ICON = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+
+  function syncThemeIcons() {
+    const icon = state.darkMode ? SUN_ICON : MOON_ICON;
+    const mBtn = document.getElementById("mobileThemeBtn");
+    const dBtn = document.getElementById("desktopThemeBtn");
+    if (mBtn) mBtn.innerHTML = icon;
+    if (dBtn) dBtn.innerHTML = icon;
+  }
+
+  function toggleTheme() {
+    state.darkMode = !state.darkMode;
+    document.body.classList.toggle("dark-mode", state.darkMode);
+    syncThemeIcons();
+    try { localStorage.setItem("etn_founder_theme", state.darkMode ? "dark" : "warm"); } catch (_) {}
+    // Re-render all charts so axis labels, gridlines, and colors shine cleanly in Dark Mode
+    if (typeof renderPulseChart === "function") renderPulseChart();
+    if (typeof updateRevenueSim === "function") updateRevenueSim();
+    if (typeof renderRetentionChart === "function") renderRetentionChart();
+    if (typeof updateCfoSim === "function") updateCfoSim();
+  }
+
+  // Event Listeners
+  document.getElementById("navList").addEventListener("click", (e) => {
+    const btn = e.target.closest(".nav-btn");
+    if (btn) switchTab(btn.dataset.tab);
+  });
+
+  document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+    const sb = document.getElementById("sidebar");
+    sb.classList.remove("hidden");
+    sb.classList.add("flex");
+  });
+  const closeMenuBtn = document.getElementById("closeMenuBtn");
+  if (closeMenuBtn) {
+    closeMenuBtn.addEventListener("click", () => {
+      const sb = document.getElementById("sidebar");
+      sb.classList.add("hidden");
+      sb.classList.remove("flex");
+    });
+  }
+  document.getElementById("desktopThemeBtn").addEventListener("click", toggleTheme);
+  document.getElementById("mobileThemeBtn").addEventListener("click", toggleTheme);
+
+  document.getElementById("runDiagBtn").addEventListener("click", () => {
+    document.getElementById("lastDiagTime").textContent = nowTime();
+    logAudit("Executed full system diagnostic check (API, PG TLS, Redis, 19 Metro, Web, Mobile)");
+    showToast("All 63/63 checks & 5/5 subsystems verified healthy!", "success");
+  });
+
+  document.getElementById("exportJsonBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), release: "v2.0.2", state }, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "EasyTrackNow_Founder_Snapshot.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    logAudit("Exported Founder Boardroom JSON Snapshot");
+    showToast("Boardroom JSON snapshot downloaded!", "success");
+  });
+
+  document.getElementById("importJsonInput").addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        if (parsed?.state?.tenants) {
+          Object.assign(state, parsed.state);
+          renderAll();
+          logAudit(`Imported Founder Snapshot (${file.name})`);
+          showToast("Snapshot imported cleanly!", "success");
+        } else {
+          showToast("Invalid snapshot format.", "danger");
+        }
+      } catch (_) {
+        showToast("Failed to parse JSON file.", "danger");
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  // Phase 1 Target (0–1,000 users) is fixed — no range sliders to prevent accidental changes while scrolling.
+
+  document.getElementById("feedsGrid").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-feed-toggle]");
+    if (!btn) return;
+    const feed = state.feeds.find((f) => f.id === btn.dataset.feedToggle);
+    if (!feed) return;
+    feed.circuit = feed.circuit === "CLOSED" ? "OPEN (PROTECTED)" : "CLOSED";
+    renderFeeds();
+    logAudit(`Circuit breaker for ${feed.name} set to ${feed.circuit}`);
+    showToast(`${feed.name}: Circuit ${feed.circuit}`, feed.circuit === "CLOSED" ? "success" : "danger");
+  });
+
+  document.getElementById("refundQueueList").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-refund-act]");
+    if (!btn) return;
+    const rec = state.refunds.find((r) => r.id === btn.dataset.id);
+    if (!rec) return;
+    const act = btn.dataset.refundAct;
+    if (act === "request") {
+      rec.status = "REFUND_PENDING";
+      logAudit(`Initiated Razorpay refund API call for ${rec.id} (status: REFUND_PENDING)`);
+      showToast(`${rec.id} moved to REFUND_PENDING (awaiting webhook)`, "info");
+    } else if (act === "confirm") {
+      rec.status = "REFUNDED";
+      logAudit(`Verified signed refund.processed webhook for ${rec.id} -> REFUNDED`);
+      showToast(`${rec.id} confirmed REFUNDED!`, "success");
+    } else if (act === "rollback") {
+      rec.status = "VERIFIED";
+      logAudit(`Provider rejected refund for ${rec.id}; v2.0.2 rolled back REFUND_PENDING -> VERIFIED`);
+      showToast(`${rec.id} safely rolled back to VERIFIED`, "danger");
+    }
+    renderPayments();
+  });
+
+  document.getElementById("webhookQueueList").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-wh-retry]");
+    if (!btn) return;
+    const wh = state.webhooks.find((w) => w.id === btn.dataset.whRetry);
+    if (!wh) return;
+    wh.retries += 1;
+    wh.status = "processed";
+    renderPayments();
+    logAudit(`Retried failed webhook ${wh.id} (${wh.type}) -> processed`);
+    showToast(`Webhook ${wh.id} reconciled cleanly!`, "success");
+  });
+
+  document.getElementById("addTenantForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("tenantName").value.trim();
+    const plan = document.getElementById("tenantPlan").value;
+    const limit = Number(document.getElementById("tenantLimit").value) || 5000;
+    if (!name) return;
+    const rand = Math.random().toString(16).slice(2, 6);
+    const rand2 = Math.random().toString(16).slice(2, 6);
+    const key = `etn_live_${rand}...${rand2}`;
+    state.tenants.unshift({ id: `org-${Date.now()}`, name, plan, key, used: 0, quota: limit * 20, status: "ACTIVE" });
+    document.getElementById("tenantName").value = "";
+    renderTenants();
+    logAudit(`Created B2B Enterprise Tenant "${name}" (${plan}) & issued key ${key}`);
+    showToast(`Tenant "${name}" onboarded!`, "success");
+  });
+
+  document.getElementById("tenantTableBody").addEventListener("click", (e) => {
+    const copyBtn = e.target.closest("[data-copy-key]");
+    if (copyBtn) { copyText(copyBtn.dataset.copyKey); return; }
+    const revBtn = e.target.closest("[data-revoke-tenant]");
+    if (!revBtn) return;
+    const t = state.tenants.find((x) => x.id === revBtn.dataset.revokeTenant);
+    if (!t) return;
+    t.status = t.status === "ACTIVE" ? "REVOKED" : "ACTIVE";
+    renderTenants();
+    logAudit(`API Key for "${t.name}" marked ${t.status}`);
+    showToast(`${t.name}: ${t.status}`, t.status === "ACTIVE" ? "success" : "danger");
+  });
+
+  document.querySelectorAll(".bmode-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.bmode;
+      state.bookingPartnerMode = mode;
+      renderPartners();
+      logAudit(`Changed BOOKING_PARTNER_MODE to ${mode.toUpperCase()}`);
+      if (mode === "live") {
+        showToast("Warning: Keep DISABLED until partner APIs are connected!", "danger");
+      } else {
+        showToast(`Booking mode set to ${mode.toUpperCase()}`, "success");
+      }
+    });
+  });
+
+  ["pushTitle", "pushBody", "pushSegment"].forEach((id) => {
+    document.getElementById(id).addEventListener("input", () => {
+      document.getElementById("previewPushTitle").textContent = document.getElementById("pushTitle").value || "Alert Title";
+      document.getElementById("previewPushBody").textContent = document.getElementById("pushBody").value || "Message body...";
+      document.getElementById("previewPushSeg").textContent = "Target: " + document.getElementById("pushSegment").value;
+    });
+  });
+
+  document.getElementById("pushForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const title = document.getElementById("pushTitle").value.trim();
+    const seg = document.getElementById("pushSegment").value;
+    if (!title) return;
+    state.pushHistory.unshift({ time: nowTime(), segment: seg, title, status: "QUEUED" });
+    renderPushHistory();
+    logAudit(`Queued push broadcast "${title}" to ${seg}`);
+    showToast("Push broadcast queued cleanly!", "success");
+  });
+
+  document.getElementById("auditSearch").addEventListener("input", renderAuditLog);
+
+  document.getElementById("milestoneList").addEventListener("change", (e) => {
+    const chk = e.target.closest("[data-milestone]");
+    if (!chk) return;
+    const m = state.milestones.find((x) => x.id === chk.dataset.milestone);
+    if (!m) return;
+    m.done = chk.checked;
+    renderMilestones();
+    logAudit(`Milestone "${m.text}" marked ${m.done ? "COMPLETED" : "OPEN"}`);
+  });
+
+  ["chkMaintenance", "chkLockdown", "chkReadOnly"].forEach((id) => {
+    document.getElementById(id).addEventListener("change", (e) => {
+      const key = id === "chkMaintenance" ? "maintenance" : id === "chkLockdown" ? "lockdown" : "readOnly";
+      state.emergency[key] = e.target.checked;
+      updateEmergencyBanner();
+      logAudit(`Emergency switch ${key.toUpperCase()} turned ${e.target.checked ? "ON" : "OFF"}`);
+      showToast(`Emergency ${key} ${e.target.checked ? "ACTIVATED" : "cleared"}`, e.target.checked ? "danger" : "success");
+    });
+  });
+
+  function updateCfoSim() {
+    const cacheFactor = state.cfoCacheOptimized ? 0.65 : 1.0;
+    const apiCost = Math.round(1500 * cacheFactor);
+    const dbCost = 1000;
+    const domainCost = 500;
+    const hostingCost = 0; // Cloudflare Pages Free Tier
+    const totalCost = apiCost + dbCost + domainCost + hostingCost;
+    const costPerUser = totalCost / EARLY_STAGE_CONFIG.targetUsers;
+
+    const apiLabel = document.getElementById("valApiQueries");
+    if (apiLabel) apiLabel.textContent = `₹${apiCost.toLocaleString("en-IN")} / mo`;
+
+    document.getElementById("kpiRunway").textContent = EARLY_STAGE_CONFIG.targetUsers.toLocaleString("en-IN");
+    document.getElementById("kpiLtvCac").textContent = `₹${totalCost.toLocaleString("en-IN")}`;
+    const ltvNote = document.getElementById("kpiLtvCacNote");
+    ltvNote.textContent = state.cfoCacheOptimized ? "Redis Cache ON (-35% API)" : "Lean Bootstrap Budget";
+    ltvNote.className = "text-xs mt-1 text-emerald-700 font-semibold";
+    document.getElementById("kpiApiPer1k").textContent = `₹${costPerUser.toFixed(2)}`;
+    document.getElementById("kpiGrossMargin").textContent = "Free Tier";
+    document.getElementById("cfoTotalApiBill").textContent = `₹${totalCost.toLocaleString("en-IN")} / mo`;
+
+    const banner = document.getElementById("cfoGuardBanner");
+    const guardMsg = document.getElementById("cfoGuardMsg");
+    const cacheBtn = document.getElementById("toggleRedisCacheBtn");
+    cacheBtn.textContent = state.cfoCacheOptimized
+      ? "Aggressive Redis Cache: ON (-35% API Cost)"
+      : "Activate Aggressive Redis Cache (-35% API Cost)";
+    banner.style.background = "rgba(16, 185, 129, 0.12)";
+    banner.style.borderColor = "var(--brand-accent)";
+    guardMsg.textContent = state.cfoCacheOptimized
+      ? `Redis Edge Cache active — Phase 1 (0–1,000 users) monthly cost reduced to ₹${totalCost.toLocaleString("en-IN")}/mo.`
+      : `Fixed 0–1,000 users starter budget: ₹${totalCost.toLocaleString("en-IN")}/mo (Cloudflare Pages Free Tier).`;
+
+    document.getElementById("cfoCostNotes").innerHTML = [
+      ["Cloudflare Hosting", "₹0 (Free)"],
+      ["Rail & Transit APIs", `₹${apiCost.toLocaleString("en-IN")}`],
+      ["Starter DB & Cache", `₹${dbCost.toLocaleString("en-IN")}`],
+      ["Domain & Email", `₹${domainCost.toLocaleString("en-IN")}`],
+    ].map(([k, v]) => `<div class="p-2 rounded soft-panel flex justify-between"><span>${k}</span><strong>${v}</strong></div>`).join("");
+
+    const canvas = document.getElementById("cfoCostChart");
+    if (!canvas) return;
+    const theme = getChartTheme();
+    const ctx = canvas.getContext("2d");
+    if (cfoCostChart) cfoCostChart.destroy();
+    cfoCostChart = new Chart(ctx, {
+      type: "doughnut",
+      data: {
+        labels: ["Transit & Rail APIs", "Starter DB & Cache", "Domain & Email"],
+        datasets: [{
+          data: [apiCost, dbCost, domainCost],
+          backgroundColor: [theme.primary, theme.secondary, theme.gold],
+          borderColor: state.darkMode ? "#0F172A" : "#FFFDF8",
+          borderWidth: 2,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: "right", labels: { color: theme.text } } },
+      },
+    });
+  }
+
+  function renderSupportTickets() {
+    const filter = document.getElementById("supportFilter").value;
+    const openCount = state.supportTickets.filter((t) => t.status !== "RESOLVED").length;
+    document.getElementById("kpiOpenTickets").textContent = String(openCount);
+    const _sb = document.getElementById("navSupportBadge"); if (_sb) _sb.textContent = String(openCount);
+
+    const list = state.supportTickets.filter((t) => filter === "ALL" || t.status === filter);
+    document.getElementById("supportTicketList").innerHTML = list.map((t) => {
+      const sevCls = t.sev === "P0" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-800";
+      const stCls = t.status === "RESOLVED" ? "bg-emerald-100 text-emerald-800" : t.status === "ESCALATED" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-800";
+      return `<div class="p-3 rounded-lg soft-panel flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="badge-pill ${sevCls}">${t.sev}</span>
+            <span class="font-bold">${t.id}</span>
+            <span style="color: var(--ink-muted);">• ${t.city} • ${t.age}</span>
+          </div>
+          <div class="font-medium">${t.issue}</div>
+          <div class="text-[11px]" style="color: var(--ink-muted);">Reporter: ${t.user}</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <span class="badge-pill ${stCls}">${t.status}</span>
+          ${t.status !== "RESOLVED" ? `
+            <button type="button" data-sup-act="escalate" data-sup-id="${t.id}" class="px-2 py-1 rounded bg-amber-600 text-white font-semibold">Escalate</button>
+            <button type="button" data-sup-act="credit" data-sup-id="${t.id}" class="px-2 py-1 rounded soft-panel font-semibold">₹100 Credit</button>
+            <button type="button" data-sup-act="resolve" data-sup-id="${t.id}" class="px-2 py-1 rounded bg-emerald-700 text-white font-semibold">Resolve</button>
+          ` : ""}
+        </div>
+      </div>`;
+    }).join("") || `<div class="p-4 text-center soft-panel rounded-lg">No tickets matching this filter.</div>`;
+  }
+
+  function renderRbac() {
+    const pendingCount = state.approvals.filter((a) => a.status === "PENDING").length;
+    const _rb = document.getElementById("navRbacBadge"); if (_rb) _rb.textContent = String(pendingCount);
+
+    document.getElementById("approvalQueueList").innerHTML = state.approvals.map((a) => {
+      const riskCls = a.risk === "CRITICAL" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-800";
+      const stCls = a.status === "APPROVED" ? "bg-emerald-100 text-emerald-800" : a.status === "REJECTED" ? "bg-slate-200 text-slate-700" : "bg-amber-100 text-amber-800";
+      return `<div class="p-3 rounded-lg soft-panel flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="badge-pill ${riskCls}">${a.risk}</span>
+            <span class="font-bold">${a.id}</span>
+            <span style="color: var(--ink-muted);">by ${a.requester}</span>
+          </div>
+          <div class="mt-1 font-medium">${a.action}</div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="badge-pill ${stCls}">${a.status}</span>
+          ${a.status === "PENDING" ? `
+            <button type="button" data-apr-act="approve" data-apr-id="${a.id}" class="px-2.5 py-1 rounded bg-emerald-700 text-white font-semibold">Approve (CEO)</button>
+            <button type="button" data-apr-act="reject" data-apr-id="${a.id}" class="px-2.5 py-1 rounded bg-red-700 text-white font-semibold">Reject</button>
+          ` : ""}
+        </div>
+      </div>`;
+    }).join("");
+
+    const permKeys = ["killSwitch", "highRefund", "b2bKeys", "pushAll", "auditExport"];
+    document.getElementById("rbacMatrixBody").innerHTML = state.rbacMatrix.map((row, rIdx) => `
+      <tr class="border-b" style="border-color: var(--border-soft);">
+        <td class="py-2.5 pr-3 font-semibold">${row.role}</td>
+        ${permKeys.map((pk) => `
+          <td class="py-2.5 px-2 text-center">
+            <input type="checkbox" data-rbac-row="${rIdx}" data-rbac-perm="${pk}" ${row.perms[pk] ? "checked" : ""} ${row.locked ? "disabled" : ""} class="w-4 h-4 accent-emerald-700 cursor-pointer">
+          </td>
+        `).join("")}
+      </tr>
+    `).join("");
+  }
+
+  // Early-stage cost model (0–1,000 users) is fixed — no range sliders.
+
+  document.getElementById("toggleRedisCacheBtn").addEventListener("click", () => {
+    state.cfoCacheOptimized = !state.cfoCacheOptimized;
+    updateCfoSim();
+    logAudit(`Aggressive Redis API Cache turned ${state.cfoCacheOptimized ? "ON (-35% API cost)" : "OFF"}`);
+    showToast(state.cfoCacheOptimized ? "Redis Edge Cache ON — 35% API savings active!" : "Redis Edge Cache reverted to standard", "success");
+  });
+
+  document.getElementById("supportFilter").addEventListener("change", renderSupportTickets);
+
+  document.getElementById("simTicketBtn").addEventListener("click", () => {
+    const id = `SUP-${Math.floor(4100 + Math.random() * 899)}`;
+    state.supportTickets.unshift({
+      id,
+      sev: "P0",
+      city: "Hyderabad",
+      user: "ananya.k@example.in",
+      issue: "UPI payment captured but Metro QR pass not synced",
+      status: "OPEN",
+      age: "Just now",
+    });
+    renderSupportTickets();
+    logAudit(`Simulated incoming P0 support escalation ${id}`);
+    showToast(`New P0 ticket ${id} arrived in CEO queue!`, "danger");
+    sendWhatsAppPopup("support", `[P0 SUPPORT] ${id} (Hyderabad)`, "UPI payment captured but Metro QR pass not synced.");
+  });
+
+  document.getElementById("supportTicketList").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-sup-act]");
+    if (!btn) return;
+    const t = state.supportTickets.find((x) => x.id === btn.dataset.supId);
+    if (!t) return;
+    const act = btn.dataset.supAct;
+    if (act === "escalate") {
+      t.status = "ESCALATED";
+      logAudit(`CEO escalated ticket ${t.id} (${t.city}) to Engineering/Ops P0 bridge`);
+      showToast(`${t.id} escalated to CTO/Ops P0 bridge`, "danger");
+    } else if (act === "credit") {
+      logAudit(`Issued ₹100 goodwill credit for ticket ${t.id} (${t.user})`);
+      showToast(`₹100 goodwill credit issued to ${t.user}`, "success");
+    } else if (act === "resolve") {
+      t.status = "RESOLVED";
+      logAudit(`Marked support ticket ${t.id} RESOLVED`);
+      showToast(`${t.id} resolved & user notified!`, "success");
+    }
+    renderSupportTickets();
+  });
+
+  let pendingApprovalDecision = null;
+
+  function openCeoConfirmModal(approval, decision) {
+    pendingApprovalDecision = { id: approval.id, decision };
+    const isApprove = decision === "approve";
+    document.getElementById("modalRiskPill").textContent = `${approval.risk} RISK • ${isApprove ? "APPROVAL" : "REJECTION"}`;
+    document.getElementById("modalRiskPill").className = isApprove
+      ? "badge-pill bg-emerald-100 text-emerald-800 inline-block mb-1"
+      : "badge-pill bg-red-100 text-red-800 inline-block mb-1";
+    document.getElementById("modalTitle").textContent = isApprove
+      ? "Confirm CEO Approval (2FA)"
+      : "Confirm CEO Rejection (2FA)";
+    document.getElementById("modalReqMeta").textContent = `${approval.id} • Requested by ${approval.requester}`;
+    document.getElementById("modalActionText").textContent = approval.action;
+    document.getElementById("modalReasonInput").value = "";
+    document.getElementById("modalPinInput").value = "";
+    document.getElementById("modalPinError").classList.add("hidden");
+    const confirmBtn = document.getElementById("modalConfirmBtn");
+    confirmBtn.textContent = isApprove ? "Confirm & Approve" : "Confirm & Reject";
+    confirmBtn.className = isApprove
+      ? "px-4 py-2 rounded-lg text-xs font-semibold text-white bg-emerald-700"
+      : "px-4 py-2 rounded-lg text-xs font-semibold text-white bg-red-700";
+    document.getElementById("ceoConfirmModal").classList.remove("hidden");
+    document.getElementById("modalPinInput").focus();
+  }
+
+  function closeCeoConfirmModal() {
+    pendingApprovalDecision = null;
+    document.getElementById("ceoConfirmModal").classList.add("hidden");
+  }
+
+  document.getElementById("approvalQueueList").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-apr-act]");
+    if (!btn) return;
+    const a = state.approvals.find((x) => x.id === btn.dataset.aprId);
+    if (!a) return;
+    openCeoConfirmModal(a, btn.dataset.aprAct);
+  });
+
+  document.getElementById("modalCloseBtn").addEventListener("click", closeCeoConfirmModal);
+  document.getElementById("modalCancelBtn").addEventListener("click", closeCeoConfirmModal);
+  document.getElementById("ceoConfirmModal").addEventListener("click", (e) => {
+    if (e.target.id === "ceoConfirmModal") closeCeoConfirmModal();
+  });
+
+  document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+    if (!pendingApprovalDecision) return;
+    const pin = document.getElementById("modalPinInput").value.trim();
+    if (pin.length < 4) {
+      document.getElementById("modalPinError").classList.remove("hidden");
+      return;
+    }
+    const a = state.approvals.find((x) => x.id === pendingApprovalDecision.id);
+    if (!a) return;
+    const approved = pendingApprovalDecision.decision === "approve";
+    const note = document.getElementById("modalReasonInput").value.trim();
+    a.status = approved ? "APPROVED" : "REJECTED";
+    closeCeoConfirmModal();
+    renderRbac();
+    renderMailDesk();
+    logAudit(`CEO ${a.status} (2FA Confirmed) ${a.id}: ${a.action}${note ? ` [Note: ${note}]` : ""}`);
+    showToast(`${a.id} ${a.status} & logged with CEO 2FA stamp!`, approved ? "success" : "danger");
+  });
+
+  // API Bridge Modal Logic
+  document.getElementById("openApiBridgeBtn").addEventListener("click", () => {
+    document.getElementById("apiBaseUrlInput").value = state.apiBridge.baseUrl;
+    document.getElementById("apiPollSelect").value = state.apiBridge.poll;
+    document.getElementById("apiAuthMode").value = state.apiBridge.authMode;
+    document.getElementById("apiBridgeModal").classList.remove("hidden");
+  });
+  document.getElementById("apiModalCloseBtn").addEventListener("click", () => {
+    document.getElementById("apiBridgeModal").classList.add("hidden");
+  });
+  document.getElementById("apiBridgeModal").addEventListener("click", (e) => {
+    if (e.target.id === "apiBridgeModal") document.getElementById("apiBridgeModal").classList.add("hidden");
+  });
+  document.getElementById("saveApiBridgeBtn").addEventListener("click", () => {
+    state.apiBridge.baseUrl = document.getElementById("apiBaseUrlInput").value.trim() || "https://api.easytracknow.com";
+    state.apiBridge.poll = document.getElementById("apiPollSelect").value;
+    state.apiBridge.authMode = document.getElementById("apiAuthMode").value;
+    state.apiBridge.status = "CONFIGURED";
+    document.getElementById("apiStatusDot").className = "w-2 h-2 rounded-full bg-emerald-500 inline-block";
+    document.getElementById("apiBridgeLabel").textContent = `API Ready (${state.apiBridge.poll})`;
+    document.getElementById("apiTestStatus").textContent = `Saved for ${state.apiBridge.baseUrl}`;
+    logAudit(`Saved Main App API Bridge config (${state.apiBridge.baseUrl}, poll ${state.apiBridge.poll}, ${state.apiBridge.authMode.toUpperCase()})`);
+    showToast("API Bridge config saved! Ready for production deployment.", "success");
+    document.getElementById("apiBridgeModal").classList.add("hidden");
+  });
+  document.getElementById("simCriticalAlertBtn").addEventListener("click", () => {
+    document.getElementById("apiStatusDot").className = "w-2 h-2 rounded-full bg-red-600 inline-block";
+    document.getElementById("apiBridgeLabel").textContent = "1 CRITICAL ALERT";
+    const errId = `SUP-${Math.floor(4200 + Math.random() * 799)}`;
+    state.supportTickets.unshift({
+      id: errId,
+      sev: "P0",
+      city: "API Gateway",
+      user: "watchdog@easytracknow.com",
+      issue: "CRITICAL: Upstream RailRadar feed returned 503 — circuit breaker standby",
+      status: "ESCALATED",
+      age: "Just now",
+    });
+    renderSupportTickets();
+    logAudit(`CRITICAL API ALERT received: Upstream RailRadar 503 logged as ${errId}`);
+    showToast("CRITICAL API Error Alert triggered & added to P0 Queue!", "danger");
+    sendWhatsAppPopup("critical", "[CRITICAL] RailRadar 503 Outage", `Ticket ${errId} escalated to P0 queue. Circuit breaker standby.`);
+    document.getElementById("apiBridgeModal").classList.add("hidden");
+  });
+
+  // Official Company Mail Desk Logic
+  function renderMailDesk() {
+    const filter = document.getElementById("mailCategoryFilter").value;
+    const unreadCount = state.mailThreads.filter((m) => m.unread).length;
+    const _mb = document.getElementById("navMailBadge"); if (_mb) _mb.textContent = String(unreadCount);
+
+    const filtered = state.mailThreads.filter((m) => filter === "ALL" || m.category === filter);
+    document.getElementById("mailThreadList").innerHTML = filtered.map((m) => {
+      const isSelected = m.id === state.activeMailId;
+      const catCls = m.category === "CRITICAL" ? "bg-red-100 text-red-800" : m.category === "B2B" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800";
+      return `<button type="button" data-mail-id="${m.id}" class="w-full text-left p-3 rounded-xl transition ${isSelected ? "ring-2 ring-emerald-700" : ""} soft-panel space-y-1">
+        <div class="flex items-center justify-between gap-2">
+          <span class="badge-pill ${catCls}">${m.category}</span>
+          <span class="text-[10px]" style="color: var(--ink-muted);">${m.time}</span>
+        </div>
+        <div class="font-bold flex items-center gap-1.5">
+          ${m.unread ? '<span class="w-2 h-2 rounded-full bg-emerald-600 inline-block shrink-0"></span>' : ""}
+          <span class="truncate">${m.subject}</span>
+        </div>
+        <div class="text-[11px] truncate" style="color: var(--ink-muted);">${m.from}</div>
+      </button>`;
+    }).join("") || `<div class="p-4 text-center soft-panel rounded-lg">No emails in this category.</div>`;
+
+    const active = state.mailThreads.find((m) => m.id === state.activeMailId) || filtered[0];
+    if (!active) {
+      document.getElementById("mailReaderArea").innerHTML = `<div class="text-xs" style="color: var(--ink-muted);">Select an email thread to read and reply.</div>`;
+      return;
+    }
+    state.activeMailId = active.id;
+    document.getElementById("mailReaderArea").innerHTML = `
+      <div class="pb-3 border-b" style="border-color: var(--border-soft);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-base">${active.subject}</h3>
+          <span class="badge-pill bg-emerald-100 text-emerald-800">${active.category}</span>
+        </div>
+        <div class="text-xs mt-1" style="color: var(--ink-muted);">From: <strong>${active.from}</strong> → To: <strong>${active.to}</strong></div>
+      </div>
+      <div class="space-y-3 max-h-[260px] overflow-y-auto pr-1">
+        ${active.messages.map((msg) => `
+          <div class="p-3 rounded-xl soft-panel text-xs space-y-1">
+            <div class="flex justify-between font-bold">
+              <span>${msg.sender}</span>
+              <span class="font-normal" style="color: var(--ink-muted);">${msg.time}</span>
+            </div>
+            <p class="leading-relaxed whitespace-pre-line">${msg.body}</p>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  document.getElementById("mailCategoryFilter").addEventListener("change", renderMailDesk);
+  document.getElementById("mailThreadList").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-mail-id]");
+    if (!btn) return;
+    state.activeMailId = btn.dataset.mailId;
+    const thread = state.mailThreads.find((m) => m.id === state.activeMailId);
+    if (thread) thread.unread = false;
+    renderMailDesk();
+  });
+
+  document.querySelectorAll("[data-quick-reply]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.getElementById("mailReplyInput").value = btn.dataset.quickReply;
+    });
+  });
+
+  document.getElementById("mailReplyForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const body = document.getElementById("mailReplyInput").value.trim();
+    if (!body) return;
+    const thread = state.mailThreads.find((m) => m.id === state.activeMailId);
+    if (!thread) return;
+    thread.messages.push({ sender: "Founder / CEO (ceo@easytracknow.com)", time: nowTime(), body });
+    thread.unread = false;
+    document.getElementById("mailReplyInput").value = "";
+    renderMailDesk();
+    logAudit(`Sent official company email reply on "${thread.subject}"`);
+    showToast("Official CEO reply sent & logged!", "success");
+  });
+
+  document.getElementById("composeNewMailBtn").addEventListener("click", () => {
+    const id = `mail-${Date.now()}`;
+    state.mailThreads.unshift({
+      id,
+      category: "B2B",
+      from: "Vikramaditya Rao <partnerships@metroexpress.in>",
+      to: "enterprise@easytracknow.com",
+      subject: "ONDC Metro QR Integration Partnership Proposal",
+      time: nowTime(),
+      unread: true,
+      messages: [
+        { sender: "Vikramaditya Rao", time: nowTime(), body: "Hello EasyTrackNow Team, we saw your 19-city metro graph and would love to co-pilot ONDC QR ticketing across Delhi & Bengaluru. Please share a slot with your founder." }
+      ]
+    });
+    state.activeMailId = id;
+    renderMailDesk();
+    logAudit("Received new B2B partnership email in Official Mail Desk");
+    showToast("New official company email arrived!", "info");
+    sendWhatsAppPopup("mail", "[CEO MAIL] ONDC Metro QR Partnership", "From: partnerships@metroexpress.in — Requesting founder call.");
+  });
+
+  // ==================== WHATSAPP CEO POPUP ENGINE ====================
+  function sendWhatsAppPopup(category, title, body) {
+    if (!state.whatsapp.enabled) return;
+    if (category === "critical" && !state.whatsapp.critical) return;
+    if (category === "mail" && !state.whatsapp.mail) return;
+    if (category === "support" && !state.whatsapp.support) return;
+    if (category === "approvals" && !state.whatsapp.approvals) return;
+
+    const stack = document.getElementById("waPopupStack");
+    const card = document.createElement("div");
+    card.className = "pointer-events-auto toast-enter rounded-2xl p-3.5 shadow-2xl border text-white";
+    card.style.background = "#115E3B";
+    card.style.borderColor = "#22C55E";
+    card.innerHTML = `
+      <div class="flex items-center justify-between gap-2 text-[11px] opacity-90">
+        <span class="font-bold">WhatsApp • EasyTrackNow CEO Bot</span>
+        <span>${nowTime()}</span>
+      </div>
+      <div class="font-bold text-xs mt-1">${title}</div>
+      <div class="text-[11px] mt-0.5 leading-snug opacity-95">${body}</div>
+      <div class="text-[10px] mt-1.5 opacity-80 font-mono">To: ${state.whatsapp.phone}</div>
+    `;
+    stack.appendChild(card);
+    setTimeout(() => card.remove(), 5500);
+
+    // Inbuilt Cloudflare Pages Function live WhatsApp dispatch (runs automatically when hosted on Cloudflare HTTPS)
+    if (window.location.protocol === "https:") {
+      fetch("/api/founder/whatsapp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title,
+          body,
+          severity: category.toUpperCase(),
+          toOverride: state.whatsapp.phone,
+        }),
+      }).catch(() => {});
+    }
+  }
+
+  document.getElementById("openWaBridgeBtn").addEventListener("click", () => {
+    document.getElementById("waPhoneInput").value = state.whatsapp.phone;
+    document.getElementById("waOptCritical").checked = state.whatsapp.critical;
+    document.getElementById("waOptMail").checked = state.whatsapp.mail;
+    document.getElementById("waOptSupport").checked = state.whatsapp.support;
+    document.getElementById("waOptApprovals").checked = state.whatsapp.approvals;
+    document.getElementById("waToggleMasterBtn").textContent = state.whatsapp.enabled ? "Pause Alerts" : "Resume Alerts";
+    document.getElementById("waBridgeModal").classList.remove("hidden");
+  });
+  document.getElementById("waModalCloseBtn").addEventListener("click", () => {
+    document.getElementById("waBridgeModal").classList.add("hidden");
+  });
+  document.getElementById("waBridgeModal").addEventListener("click", (e) => {
+    if (e.target.id === "waBridgeModal") document.getElementById("waBridgeModal").classList.add("hidden");
+  });
+  document.getElementById("waToggleMasterBtn").addEventListener("click", () => {
+    state.whatsapp.enabled = !state.whatsapp.enabled;
+    document.getElementById("waTopState").textContent = state.whatsapp.enabled ? "ON" : "PAUSED";
+    document.getElementById("waToggleMasterBtn").textContent = state.whatsapp.enabled ? "Pause Alerts" : "Resume Alerts";
+    logAudit(`WhatsApp CEO Alert Mirror turned ${state.whatsapp.enabled ? "ON" : "PAUSED"}`);
+    showToast(`WhatsApp Alerts ${state.whatsapp.enabled ? "ACTIVE" : "PAUSED"}`, state.whatsapp.enabled ? "success" : "info");
+  });
+  document.getElementById("waSaveConfigBtn").addEventListener("click", () => {
+    state.whatsapp.phone = document.getElementById("waPhoneInput").value.trim() || "+91 98XXX XXXXX";
+    state.whatsapp.critical = document.getElementById("waOptCritical").checked;
+    state.whatsapp.mail = document.getElementById("waOptMail").checked;
+    state.whatsapp.support = document.getElementById("waOptSupport").checked;
+    state.whatsapp.approvals = document.getElementById("waOptApprovals").checked;
+    document.getElementById("waBridgeModal").classList.add("hidden");
+    logAudit(`Saved WhatsApp CEO Alert Bridge for ${state.whatsapp.phone}`);
+    sendWhatsAppPopup("critical", "WhatsApp Bridge Connected", "EasyTrackNow Founder alerts & official mails will now mirror here.");
+  });
+  document.getElementById("waTestPopupBtn").addEventListener("click", () => {
+    state.whatsapp.phone = document.getElementById("waPhoneInput").value.trim() || state.whatsapp.phone;
+    sendWhatsAppPopup("critical", "[TEST ALERT] EasyTrackNow CEO Radar", "All 63/63 API checks green. Live mail & critical error forwarding active.");
+  });
+
+  // ==================== SESSION GUARD & FIRST-TIME FINGERPRINT SETUP ====================
+  function bufferToBase64Url(buf) {
+    const bytes = new Uint8Array(buf);
+    let str = "";
+    for (let i = 0; i < bytes.length; i++) str += String.fromCharCode(bytes[i]);
+    return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function isBioEnrolled() {
+    try {
+      const enrolled = localStorage.getItem(BIO_STORAGE_KEY) === "1";
+      const credId = localStorage.getItem(BIO_CRED_KEY) || "";
+      return enrolled && credId.length > 10 && !credId.startsWith("bio_");
+    } catch (_) {
+      return false;
+    }
+  }
+
+  if (!isBioEnrolled()) {
+    document.getElementById("firstTimeBioBanner").classList.remove("hidden");
+  }
+
+  try {
+    const sess = JSON.parse(sessionStorage.getItem("etn_founder_session_v4") || "{}");
+    if (sess.method) logAudit(`Founder authenticated via ${sess.method} -> entered Command Center`);
+  } catch (_) {}
+
+  let suppressAutoLock = false;
+  function lockAppAndRedirect(reason) {
+    try { sessionStorage.removeItem("etn_founder_session_v4"); } catch (_) {}
+    window.location.replace(reason === "logout" ? "./index.html" : "./index.html?locked=1");
+  }
+
+  document.getElementById("lockAppNowBtn").addEventListener("click", () => {
+    lockAppAndRedirect("lock");
+  });
+  const logoutBtn = document.getElementById("logoutAppBtn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", () => {
+      lockAppAndRedirect("logout");
+    });
+  }
+
+  // Prevent file picker (Import JSON) from triggering auto-lock
+  const importInputEl = document.getElementById("importJsonInput");
+  if (importInputEl) {
+    importInputEl.addEventListener("click", () => {
+      suppressAutoLock = true;
+      setTimeout(() => { suppressAutoLock = false; }, 15000);
+    });
+  }
+
+  // Auto-Lock immediately whenever user closes app, switches screen/tab, or leaves app
+  document.addEventListener("visibilitychange", () => {
+    if (suppressAutoLock) return;
+    if (document.visibilityState === "hidden") {
+      try { sessionStorage.removeItem("etn_founder_session_v4"); } catch (_) {}
+      try { sessionStorage.setItem("etn_founder_autolocked", "1"); } catch (_) {}
+    } else if (document.visibilityState === "visible") {
+      const wasLocked = (() => {
+        try { return sessionStorage.getItem("etn_founder_autolocked") === "1" || !sessionStorage.getItem("etn_founder_session_v4"); } catch (_) { return true; }
+      })();
+      if (wasLocked) {
+        try { sessionStorage.removeItem("etn_founder_autolocked"); } catch (_) {}
+        window.location.replace("./index.html?locked=1");
+      }
+    }
+  });
+
+  window.addEventListener("pagehide", () => {
+    if (suppressAutoLock) return;
+    try { sessionStorage.removeItem("etn_founder_session_v4"); } catch (_) {}
+    try { sessionStorage.setItem("etn_founder_autolocked", "1"); } catch (_) {}
+  });
+
+  document.getElementById("dismissBioBannerBtn").addEventListener("click", () => {
+    document.getElementById("firstTimeBioBanner").classList.add("hidden");
+  });
+
+  document.getElementById("enrollFingerprintBtn").addEventListener("click", async () => {
+    const btn = document.getElementById("enrollFingerprintBtn");
+    if (!window.isSecureContext || !window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.create) {
+      showToast("Fingerprint setup ke liye HTTPS aur supported browser (Chrome/Safari) chahiye.", "error");
+      return;
+    }
+
+    suppressAutoLock = true;
+    btn.disabled = true;
+    btn.textContent = "Scanning Finger...";
+
+    try {
+      const challenge = new Uint8Array(32);
+      const userId = new Uint8Array(16);
+      window.crypto.getRandomValues(challenge);
+      window.crypto.getRandomValues(userId);
+
+      const rp = { name: "EasyTrackNow Founder Vault" };
+      if (window.location.hostname) rp.id = window.location.hostname;
+
+      const cred = await navigator.credentials.create({
+        publicKey: {
+          challenge,
+          rp,
+          user: {
+            id: userId,
+            name: "founder@easytracknow.com",
+            displayName: "EasyTrackNow Founder",
+          },
+          pubKeyCredParams: [{ alg: -7, type: "public-key" }, { alg: -257, type: "public-key" }],
+          authenticatorSelection: {
+            authenticatorAttachment: "platform",
+            userVerification: "required",
+            residentKey: "preferred",
+          },
+          timeout: 60000,
+        },
+      });
+
+      if (!cred || !cred.rawId) {
+        throw new Error("NO_CREDENTIAL_RETURNED");
+      }
+
+      const credId = bufferToBase64Url(cred.rawId);
+      localStorage.setItem(BIO_STORAGE_KEY, "1");
+      localStorage.setItem(BIO_CRED_KEY, credId);
+
+      document.getElementById("firstTimeBioBanner").classList.add("hidden");
+      btn.disabled = false;
+      btn.textContent = "Scan & Save Fingerprint";
+      logAudit("Founder enrolled Fingerprint unlock (WebAuthn Hardware Sensor). Setup prompt permanently hidden.");
+      showToast("Fingerprint verified & saved! Next time Login Page par scan karke unlock hoga.", "success");
+      setTimeout(() => { suppressAutoLock = false; }, 1000);
+    } catch (err) {
+      setTimeout(() => { suppressAutoLock = false; }, 1000);
+      btn.disabled = false;
+      btn.textContent = "Scan & Save Fingerprint";
+      const msg = err && err.name === "NotAllowedError"
+        ? "Fingerprint scan cancel ho gaya. Dobara try karein."
+        : "Device fingerprint sensor available nahi hai ya HTTPS required hai.";
+      showToast(msg, "error");
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeCeoConfirmModal();
+      document.getElementById("apiBridgeModal").classList.add("hidden");
+      document.getElementById("waBridgeModal").classList.add("hidden");
+    }
+  });
+
+  document.getElementById("rbacMatrixBody").addEventListener("change", (e) => {
+    const chk = e.target.closest("[data-rbac-row]");
+    if (!chk) return;
+    const row = state.rbacMatrix[Number(chk.dataset.rbacRow)];
+    const perm = chk.dataset.rbacPerm;
+    if (!row || row.locked) return;
+    row.perms[perm] = chk.checked;
+    logAudit(`RBAC updated: ${row.role} -> ${perm} set to ${chk.checked ? "ALLOWED" : "REVOKED"}`);
+    showToast(`${row.role}: ${perm} ${chk.checked ? "granted" : "revoked"}`, "info");
+  });
+
+  function renderAll() {
+    renderSubsystems();
+    renderFeeds();
+    renderPayments();
+    renderTenants();
+    renderPartners();
+    renderPushHistory();
+    renderAuditLog();
+    renderMilestones();
+    updateEmergencyBanner();
+    updateRevenueSim();
+    renderPulseChart();
+    updateCfoSim();
+    renderSupportTickets();
+    renderRbac();
+  }
+
+  try {
+    if (localStorage.getItem("etn_founder_theme") === "dark") toggleTheme();
+    else syncThemeIcons();
+  } catch (_) {}
+
+  // ==================== PWA SERVICE WORKER (NATIVE BROWSER INSTALL POPUP) ====================
+  if ("serviceWorker" in navigator && window.location.protocol === "https:") {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

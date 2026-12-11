@@ -1,0 +1,25 @@
+{
+  "name": "EasyTrackNow Founder Command Center",
+  "short_name": "ETN Founder",
+  "description": "Owner-only MNC Command Center with 8-digit passcode, Fingerprint unlock, 14 CEO modules, and WhatsApp alerts.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF6EE",
+  "theme_color": "#1B3B36",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
