@@ -4,7 +4,7 @@ Is ZIP mein aapka complete **Founder Command Center v4** (14 CEO Modules + 8-Dig
 
 ---
 
-## Step 1: Cloudflare Pages par Direct Deploy (2 Minutes)
+## Step 1: Cloudflare Pages par Directt Deploy (2 Minutes)
 1. [Cloudflare Dashboard](https://dash.cloudflare.com/) -> **Workers & Pages** -> **Create** -> **Pages** -> **Upload assets** (ya GitHub repo connect karein).
 2. Project name daalein: `easytracknow-founder` (custom domain baad mein `admin.easytracknow.com` connect kar sakte hain).
 3. Is ZIP ko unzip karke folder upload karein (ya direct ZIP drag-and-drop karein; agar Git connect kar rahe hain toh **Build command** blank rakhein aur **Build output directory** `.` rakhein).
